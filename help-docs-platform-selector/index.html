@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options for Showing Setup Steps by Device and Operating System</title>
+<style>
+  :root {
+    --teal: #096982; --teal-soft: #eef9fd; --ink: #1c1e21; --muted: #5b6570;
+    --line: #dadde1; --head: #f6f7f8; --lav: #7c6bd6; --lav-soft: #efecfd; --lav-ink: #4b3db0;
+    --bg: #f3f4f6; --green: #2f7d5b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  button { font: inherit; cursor: pointer; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: #f1f3f5; border: 1px solid #e3e6ea; border-radius: 4px; padding: 1px 5px; }
+
+  .top { background: linear-gradient(135deg, #14181d, #232a33); color: #fff; padding: 22px 28px 0; }
+  .top h1 { margin: 0 0 16px; font-size: 22px; letter-spacing: -.01em; }
+  .top p { margin: 4px 0 16px; color: #b9c2cc; font-size: 14px; }
+  .switch { display: flex; gap: 4px; flex-wrap: wrap; }
+  .switch button { border: 0; background: transparent; color: #c9d1da; padding: 11px 16px; border-radius: 8px 8px 0 0; font-weight: 600; font-size: 14px; }
+  .switch button:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .switch button.active { background: var(--bg); color: var(--ink); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px; }
+  .approach { display: none; }
+  .approach.active { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .approach.active { grid-template-columns: 1fr; } }
+
+  .brief { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 6px; position: sticky; top: 16px; }
+  .brief h2 { margin: 0 0 2px; font-size: 18px; }
+  .brief .seen { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+  .brief h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 4px; }
+  .brief ul { margin: 0 0 12px; padding-left: 18px; font-size: 14px; }
+  .brief p { font-size: 14px; margin: 0 0 12px; }
+
+  .frame { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .frame-bar { background: #e9ebee; padding: 8px 12px; font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #c5c9cf; }
+  .hero { background: linear-gradient(135deg, #171b20, #2a323c); color: #fff; padding: 22px 30px; }
+  .hero small { color: #aab4bf; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .hero h1 { margin: 6px 0 2px; font-size: 34px; letter-spacing: -.02em; }
+  .hero p { margin: 0; color: #cbd3db; }
+  .doc { padding: 26px 30px 34px; }
+  .doc h2 { font-size: 24px; letter-spacing: -.01em; margin: 26px 0 10px; }
+  .doc h2:first-child { margin-top: 0; }
+  .doc hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+  .doc ul.facts { margin: 0; padding-left: 20px; }
+  table { border-collapse: collapse; font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 9px 14px; text-align: left; }
+  th { background: var(--head); }
+  tbody tr:nth-child(even) td { background: #fbfbfc; }
+  .tocheck { color: #9a6b00; }
+
+  .sample { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #9a6b00; background: #fff6dc; border: 1px solid #f0dfa8; border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: middle; }
+  ol.steps { margin: 14px 0 0; padding-left: 22px; }
+  ol.steps li { margin-bottom: 8px; }
+  ol.steps li::marker { color: var(--teal); font-weight: 700; }
+  .shot { margin: 8px 0 14px; border: 1px dashed #b9c0c8; background: repeating-linear-gradient(135deg, #f7f8fa, #f7f8fa 10px, #f1f3f5 10px, #f1f3f5 20px); border-radius: 10px; height: 96px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12.5px; font-family: ui-monospace, Menlo, monospace; max-width: 520px; }
+
+  /* A: Docusaurus underline tabs */
+  .utabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .utabs button { border: 0; background: none; padding: 12px 16px; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .utabs button:hover { background: #f4f6f8; }
+  .utabs button.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+  /* B: Slack folder tabs */
+  .ftabs { display: flex; flex-wrap: wrap; position: relative; z-index: 1; }
+  .ftabs button { border: 1px solid transparent; border-bottom: 0; background: none; padding: 9px 20px; border-radius: 7px 7px 0 0; color: var(--muted); }
+  .ftabs button.active { border-color: #c9ccd1; background: #fff; color: var(--teal); font-weight: 600; margin-bottom: -1px; padding-bottom: 10px; }
+  .fbox { border: 1px solid #c9ccd1; border-radius: 0 8px 8px 8px; padding: 20px 22px 12px; }
+  ol.circ { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  ol.circ li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 12px; }
+  ol.circ li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+
+  /* C: React Native pills */
+  .prow { margin: 0 0 14px; }
+  .prow .lbl { font-weight: 700; margin-bottom: 8px; font-size: 15px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { border: 1.5px solid #cfd3d8; background: #fff; border-radius: 999px; padding: 7px 18px; color: var(--ink); }
+  .pill:hover { border-color: #aab1ba; }
+  .pill.active { border-color: var(--lav); background: var(--lav-soft); color: var(--lav-ink); font-weight: 600; }
+
+  /* D: single flow */
+  .note { background: var(--teal-soft); border-left: 5px solid #4cb3d4; border-radius: 6px; padding: 14px 16px; margin: 0 0 18px; }
+  .note.lav { background: var(--lav-soft); border-left-color: var(--lav); }
+  .after { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fbfbfc; }
+  .after strong { display: block; margin-bottom: 4px; }
+
+  /* E: page-level switcher */
+  .pbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #f6f7f8; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 24px; }
+  .plab { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .seg { display: flex; flex-wrap: wrap; background: #e6e9ed; border-radius: 8px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: none; padding: 6px 14px; border-radius: 6px; color: var(--muted); font-weight: 600; font-size: 14px; }
+  .seg button.active { background: #fff; color: var(--teal); box-shadow: 0 1px 2px rgba(0,0,0,.14); }
+
+  /* F: dropdown */
+  .dd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 600; margin-bottom: 6px; }
+  .dd select { font: inherit; font-weight: 400; padding: 8px 12px; border: 1.5px solid #cfd3d8; border-radius: 8px; background: #fff; min-width: 200px; }
+
+  /* G: accordion */
+  details.acc { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; background: #fff; }
+  details.acc summary { padding: 12px 16px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary::after { content: '+'; color: var(--teal); font-weight: 700; font-size: 18px; }
+  details.acc[open] summary::after { content: '\2212'; }
+  details.acc[open] summary { border-bottom: 1px solid var(--line); color: var(--teal); }
+  details.acc .body { padding: 2px 16px 8px; }
+
+  /* compare */
+  .cmp { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; grid-column: 1 / -1; overflow-x: auto; }
+  .cmp table { width: 100%; font-size: 13.5px; }
+  .cmp h2 { margin-top: 0; }
+  .foot { color: var(--muted); font-size: 13px; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Options for Showing Setup Steps by Device and Operating System</h1>
+  <div class="switch" id="switch">
+    <button data-a="docusaurus" class="active">Docusaurus approach</button>
+    <button data-a="slack">Slack approach</button>
+    <button data-a="react">React Native approach</button>
+    <button data-a="single">Single flow approach</button>
+    <button data-a="github">GitHub approach</button>
+    <button data-a="apple">Apple approach</button>
+    <button data-a="accordion">Accordion approach</button>
+    <button data-a="compare">Compare</button>
+  </div>
+</div>
+
+<main>
+  <section class="approach active" id="a-docusaurus">
+    <aside class="brief">
+      <h2>Docusaurus approach</h2>
+      <div class="seen">Built into our docs engine</div>
+      <p><strong>Good:</strong> Already in the site, no custom styling.</p>
+      <p><strong>Watch out:</strong> Five tabs in one row get tight.</p>
+    </aside>
+    <div class="frame" data-kind="docusaurus"></div>
+  </section>
+
+  <section class="approach" id="a-slack">
+    <aside class="brief">
+      <h2>Slack approach</h2>
+      <div class="seen">Seen in the Slack help center</div>
+      <p><strong>Good:</strong> Clearest link between tab and steps.</p>
+      <p><strong>Watch out:</strong> Custom styling; Windows and Mac share a tab.</p>
+    </aside>
+    <div class="frame" data-kind="slack"></div>
+  </section>
+
+  <section class="approach" id="a-react">
+    <aside class="brief">
+      <h2>React Native approach</h2>
+      <div class="seen">Seen in the React Native docs</div>
+      <p><strong>Good:</strong> Fits five platforms and matches our home page cards.</p>
+      <p><strong>Watch out:</strong> Custom styling; two choices instead of one.</p>
+    </aside>
+    <div class="frame" data-kind="react"></div>
+  </section>
+
+  <section class="approach" id="a-single">
+    <aside class="brief">
+      <h2>Single flow approach</h2>
+      <div class="seen">How Claude, ChatGPT, Gemini and Grok do it</div>
+      <p><strong>Good:</strong> One set of steps and screenshots to maintain.</p>
+      <p><strong>Watch out:</strong> Phone readers must switch to a computer.</p>
+    </aside>
+    <div class="frame" data-kind="single"></div>
+  </section>
+
+  <section class="approach" id="a-github">
+    <aside class="brief">
+      <h2>GitHub approach</h2>
+      <div class="seen">Seen in GitHub Docs</div>
+      <p><strong>Good:</strong> One choice at the top adapts the whole guide, not just one section.</p>
+      <p><strong>Watch out:</strong> Most work to build; every section needs a version per platform.</p>
+    </aside>
+    <div class="frame" data-kind="github"></div>
+  </section>
+
+  <section class="approach" id="a-apple">
+    <aside class="brief">
+      <h2>Apple approach</h2>
+      <div class="seen">Seen in Apple Support</div>
+      <p><strong>Good:</strong> Compact, and fits any number of platforms.</p>
+      <p><strong>Watch out:</strong> The options stay hidden until the menu is opened.</p>
+    </aside>
+    <div class="frame" data-kind="apple"></div>
+  </section>
+
+  <section class="approach" id="a-accordion">
+    <aside class="brief">
+      <h2>Accordion approach</h2>
+      <div class="seen">Seen in Zendesk-style help centers</div>
+      <p><strong>Good:</strong> Simplest to build and works well on phones.</p>
+      <p><strong>Watch out:</strong> Does not remember the choice from one guide to the next.</p>
+    </aside>
+    <div class="frame" data-kind="accordion"></div>
+  </section>
+
+  <section class="approach" id="a-compare">
+    <div class="cmp">
+      <h2>Side by side</h2>
+      <table>
+        <thead><tr><th></th><th>Docusaurus</th><th>Slack</th><th>React Native</th><th>Single flow</th><th>GitHub</th><th>Apple</th><th>Accordion</th></tr></thead>
+        <tbody>
+          <tr><th>Selector</th><td>Underlined tabs</td><td>Folder tabs and a box</td><td>Pills in two rows</td><td>None, a note</td><td>One switcher for the whole page</td><td>Dropdown menu</td><td>Sections that open and close</td></tr>
+          <tr><th>Fits five platforms</th><td>Tight</td><td>No, group to four</td><td>Yes</td><td>Not needed</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th>Custom styling</th><td>None</td><td>Some</td><td>Some</td><td>None</td><td>Most</td><td>Little</td><td>Little</td></tr>
+          <tr><th>Remembers the choice</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not needed</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+          <tr><th>Options visible at a glance</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Not needed</td><td>Yes</td><td>No</td><td>Yes</td></tr>
+          <tr><th>Best when</th><td>Platforms differ a little</td><td>Each platform has full steps</td><td>Many platforms differ</td><td>Set up once per account</td><td>The whole guide changes by platform</td><td>Many platforms, little space</td><td>Readers are mostly on phones</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">The options can be mixed: a single flow where the connector is added once, and one of the selectors only in the guides where each platform has its own way in.</p>
+    </div>
+  </section>
+</main>
+<a href="../" style="position:fixed;right:16px;bottom:16px;z-index:999;background:#101828;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;text-decoration:none">← All mock-ups</a>
+
+<script>
+  var P = {
+    web: { label: 'Web browser', steps: [
+      ['Open <strong>chatgpt.com</strong> and sign in.', 'chatgpt-01-sign-in.png'],
+      ['Open <strong>Settings</strong>, then <strong>Connectors</strong>.', 'chatgpt-02-open-connectors.png'],
+      ['Choose <strong>Add a custom connector</strong>.', 'chatgpt-03-add-custom-connector.png'],
+      ['Paste <code>https://mcp.clarastudio.ai/mcp</code> as the address and click <strong>Connect</strong>.', 'chatgpt-04-paste-address.png'],
+      ['Sign in with your Clara account and click <strong>Allow</strong>.', 'shared-06-oauth-consent.png']
+    ]},
+    win: { label: 'Windows app', steps: [
+      ['Open the <strong>ChatGPT</strong> app for Windows.', 'chatgpt-win-01-open-app.png'],
+      ['Click your profile picture, then <strong>Settings</strong>.', 'chatgpt-win-02-settings.png'],
+      ['Open <strong>Connectors</strong> and add Clara with the address <code>https://mcp.clarastudio.ai/mcp</code>.', 'chatgpt-win-03-add-connector.png'],
+      ['Sign in with your Clara account and click <strong>Allow</strong>.', 'shared-06-oauth-consent.png']
+    ]},
+    mac: { label: 'Mac app', steps: [
+      ['Open the <strong>ChatGPT</strong> app for Mac.', 'chatgpt-mac-01-open-app.png'],
+      ['In the menu bar, choose <strong>ChatGPT</strong>, then <strong>Settings</strong>.', 'chatgpt-mac-02-settings.png'],
+      ['Open <strong>Connectors</strong> and add Clara with the address <code>https://mcp.clarastudio.ai/mcp</code>.', 'chatgpt-mac-03-add-connector.png'],
+      ['Sign in with your Clara account and click <strong>Allow</strong>.', 'shared-06-oauth-consent.png']
+    ]},
+    ios: { label: 'iPhone and iPad', steps: [
+      ['Add Clara first in the web browser. It cannot be added from the phone.', null],
+      ['Open the <strong>ChatGPT</strong> app on your iPhone or iPad.', 'chatgpt-ios-01-open-app.png'],
+      ['Start a new chat and turn on <strong>Clara</strong> in the connectors list.', 'chatgpt-ios-02-turn-on-clara.png']
+    ]},
+    and: { label: 'Android', steps: [
+      ['Add Clara first in the web browser. It cannot be added from the phone.', null],
+      ['Open the <strong>ChatGPT</strong> app on your Android phone.', 'chatgpt-android-01-open-app.png'],
+      ['Start a new chat and turn on <strong>Clara</strong> in the connectors list.', 'chatgpt-android-02-turn-on-clara.png']
+    ]},
+    desk: { label: 'Desktop app', steps: [
+      ['Open the <strong>ChatGPT</strong> app on your Windows PC or Mac.', 'chatgpt-desktop-01-open-app.png'],
+      ['Open <strong>Settings</strong>. On Mac it is in the ChatGPT menu, on Windows under your profile picture.', 'chatgpt-desktop-02-settings.png'],
+      ['Open <strong>Connectors</strong> and add Clara with the address <code>https://mcp.clarastudio.ai/mcp</code>.', 'chatgpt-desktop-03-add-connector.png'],
+      ['Sign in with your Clara account and click <strong>Allow</strong>.', 'shared-06-oauth-consent.png']
+    ]}
+  };
+
+  function steps(key, cls) {
+    return '<ol class="' + cls + '">' + P[key].steps.map(function (s) {
+      return '<li>' + s[0] + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  var HEAD = '<div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; docs.clarastudio.ai/tools/ai-tools/chatgpt</div>';
+
+  var OVER = '';
+
+  function buttons(keys, cls, active) {
+    return keys.map(function (k) { return '<button class="' + cls + (k === active ? ' active' : '') + '" data-p="' + k + '">' + P[k].label + '</button>'; }).join('');
+  }
+
+  var BUILD = {
+    docusaurus: function () {
+      return '<div class="sel" data-ol="steps"><div class="utabs">' + buttons(['web', 'win', 'mac', 'ios', 'and'], '', 'web') + '</div><div class="out">' + steps('web', 'steps') + '</div></div>';
+    },
+    slack: function () {
+      return '<div class="sel" data-ol="circ"><div class="ftabs">' + buttons(['web', 'desk', 'ios', 'and'], '', 'web') + '</div><div class="fbox out">' + steps('web', 'circ') + '</div></div>';
+    },
+    react: function () {
+      return '<div class="rn"><div class="prow"><div class="lbl">Your device</div><div class="pills">' +
+        '<button class="pill active" data-d="computer">Computer</button><button class="pill" data-d="phone">Phone or tablet</button></div></div>' +
+        '<div class="prow"><div class="lbl">Platform</div><div class="pills plat"></div></div><div class="out"></div></div>';
+    },
+    single: function () {
+      return steps('web', 'steps') +
+        '<div class="after"><strong>On the desktop app or your phone</strong>Nothing else to set up. Open the app, start a new chat and turn on Clara in the connectors list.</div>';
+    }
+  };
+
+  var WHO = {
+    docusaurus: 'This is how <strong>Docusaurus</strong> does it out of the box.',
+    slack: 'This is how <strong>Slack</strong> does it.',
+    react: 'This is how <strong>React Native</strong> does it.',
+    single: 'This is how <strong>Claude, ChatGPT, Gemini and Grok</strong> do it in their own help pages.',
+    github: 'This is how <strong>GitHub</strong> does it.',
+    apple: 'This is how <strong>Apple</strong> does it.',
+    accordion: 'This is how <strong>Zendesk-style help centers</strong> do it.'
+  };
+
+  var ALL = ['web', 'win', 'mac', 'ios', 'and'];
+
+  function verify(key) {
+    return 'Using ChatGPT on <strong>' + P[key].label + '</strong>, start a new chat and ask: "Who am I in Clara?" It answers with your name and email from Clara Studio.';
+  }
+
+  BUILD.apple = function () {
+    return '<div class="sel" data-ol="steps"><label class="dd">Select your platform <select>' +
+      ALL.map(function (k) { return '<option value="' + k + '">' + P[k].label + '</option>'; }).join('') +
+      '</select></label><div class="out">' + steps('web', 'steps') + '</div></div>';
+  };
+
+  BUILD.accordion = function () {
+    return ALL.map(function (k, i) {
+      return '<details class="acc"' + (i === 0 ? ' open' : '') + '><summary>' + P[k].label + '</summary><div class="body">' + steps(k, 'steps') + '</div></details>';
+    }).join('');
+  };
+
+  var FULL = {
+    github: function () {
+      return '<div class="sel" data-ol="steps"><div class="pbar"><span class="plab">Platform</span><div class="seg">' + buttons(ALL, '', 'web') + '</div></div>' +
+        OVER + '<div class="out">' + steps('web', 'steps') + '</div>' +
+        '<h2>Check That It Works</h2><p class="verify">' + verify('web') + '</p></div>';
+    }
+  };
+
+  document.querySelectorAll('.frame').forEach(function (f) {
+    var k = f.dataset.kind;
+    f.innerHTML = HEAD + '<div class="doc"><div class="note">' + WHO[k] + '</div>' + (FULL[k] ? FULL[k]() : OVER + BUILD[k]()) + '</div>';
+  });
+
+  document.querySelectorAll('.sel').forEach(function (sel) {
+    sel.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-p]');
+      if (!b) return;
+      sel.querySelectorAll('button[data-p]').forEach(function (x) { x.classList.toggle('active', x === b); });
+      sel.querySelector('.out').innerHTML = steps(b.dataset.p, sel.dataset.ol);
+      var v = sel.querySelector('.verify');
+      if (v) v.innerHTML = verify(b.dataset.p);
+    });
+    sel.addEventListener('change', function (e) {
+      if (e.target.tagName === 'SELECT') sel.querySelector('.out').innerHTML = steps(e.target.value, sel.dataset.ol);
+    });
+  });
+
+  document.querySelectorAll('.rn').forEach(function (rn) {
+    var groups = { computer: ['web', 'win', 'mac'], phone: ['ios', 'and'] };
+    var plat = rn.querySelector('.plat'), out = rn.querySelector('.out');
+    function show(device, key) {
+      plat.innerHTML = buttons(groups[device], 'pill', key);
+      out.innerHTML = steps(key, 'steps');
+    }
+    rn.addEventListener('click', function (e) {
+      var d = e.target.closest('button[data-d]'), p = e.target.closest('button[data-p]');
+      if (d) {
+        rn.querySelectorAll('button[data-d]').forEach(function (x) { x.classList.toggle('active', x === d); });
+        show(d.dataset.d, groups[d.dataset.d][0]);
+      } else if (p) {
+        var dev = rn.querySelector('button[data-d].active').dataset.d;
+        show(dev, p.dataset.p);
+      }
+    });
+    show('computer', 'web');
+  });
+
+  document.getElementById('switch').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-a]');
+    if (!b) return;
+    document.querySelectorAll('#switch button').forEach(function (x) { x.classList.toggle('active', x === b); });
+    document.querySelectorAll('.approach').forEach(function (s) { s.classList.toggle('active', s.id === 'a-' + b.dataset.a); });
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>
