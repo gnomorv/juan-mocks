@@ -1,0 +1,21 @@
+/* Mock-up plumbing only: the numbered pins drawn on the Proposed view. Not part of the proposal. */
+.jm-pin {
+  position: absolute;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: #fff;
+  font: 700 12px/1 system-ui, sans-serif;
+  letter-spacing: 0;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+  transform: scale(var(--jm-pin-scale, 1));
+  transform-origin: 50% 100%;
+}
+html[data-theme='dark'] .jm-pin { box-shadow: 0 0 0 2px #101216; }
+html.hide-pins .jm-pin,
+html:not(.px) .jm-pin { display: none; }
