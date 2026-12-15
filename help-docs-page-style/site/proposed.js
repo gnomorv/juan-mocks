@@ -61,6 +61,26 @@
     });
   }
 
+  // On the connector page every narrow screenshot (a window, a dialog) joins the text of its
+  // step: the paragraphs or list just before it. Full-width screenshots stay as they are.
+  if (page === 'mcp') {
+    document.querySelectorAll('article figure.shot:not(.shot-full)').forEach(function (figure) {
+      if (figure.parentElement.classList.contains('shot-row')) return;
+      var parts = [];
+      var prev = figure.previousElementSibling;
+      while (prev && /^(P|UL|OL)$/.test(prev.tagName)) { parts.unshift(prev); prev = prev.previousElementSibling; }
+      if (!parts.length) return;
+      var row = document.createElement('div');
+      row.className = 'shot-row';
+      var cell = document.createElement('div');
+      cell.className = 'shot-text';
+      figure.before(row);
+      parts.forEach(function (el) { cell.appendChild(el); });
+      row.appendChild(cell);
+      row.appendChild(figure);
+    });
+  }
+
   root.classList.add('px-js');
   var targets = document.querySelectorAll('.px-thread, [data-px-r]');
   if (!('IntersectionObserver' in window)) {
@@ -92,6 +112,9 @@
     pin(document.querySelector('.feature-pair'), 2, 'left:50%;top:-24px;margin-left:-11px');
     pin(document.querySelector('.resource-grid'), 3, 'right:44px;top:-24px');
   } else if (page === 'guide') {
+    pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
+    pin(document.querySelector('article .shot-row'), 4, 'left:50%;top:-24px;margin-left:-11px');
+  } else if (page === 'mcp') {
     pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
     pin(document.querySelector('article .shot-row'), 4, 'left:50%;top:-24px;margin-left:-11px');
   } else if (page === 'faq') {

@@ -180,6 +180,8 @@ html.px.plugin-docs .shot-row > .shot-text.shot-text {
   box-shadow: var(--px-card-shadow);
 }
 html.px.plugin-docs .shot-row > .shot-text > :last-child { margin-bottom: 0; }
+html.px.plugin-docs .shot-row > .shot-text > :first-child { margin-top: 0; }
+html.px.plugin-docs article li > .shot-row.shot-row { margin-block: 12px 18px; }
 html.px.plugin-docs .shot-row > .shot.shot.shot {
   position: relative;
   display: flex;

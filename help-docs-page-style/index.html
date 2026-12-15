@@ -29,8 +29,16 @@
   .notes .plain { list-style: none; margin: 6px 0 0; padding: 0; }
   .notes .plain li { position: relative; margin: 0 0 6px; padding-left: 14px; counter-increment: none; }
   .notes .plain li::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #9ca3af; }
-  .notes .where { display: block; margin-top: 4px; font-size: 12px; color: #7c3aed; font-weight: 600; }
-  html.dark .notes .where { color: #c4b5fd; }
+  .notes .where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #6b7280; font-weight: 600; }
+  .notes .where button { font: inherit; padding: 3px 10px; border: 1px solid #7c3aed; border-radius: 999px; background: #fff; color: #7c3aed; cursor: pointer; }
+  .notes .where button:hover, .notes .where button[aria-current='true'] { background: #7c3aed; color: #fff; }
+  html.dark .notes .where { color: #9ca3af; }
+  html.dark .notes .where button { background: transparent; border-color: #a78bfa; color: #c4b5fd; }
+  html.dark .notes .where button:hover, html.dark .notes .where button[aria-current='true'] { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .notes ol > li.elsewhere > b, .notes ol > li.elsewhere > .why { opacity: .5; }
+  .notes ol > li.elsewhere::before { opacity: .45; }
+  .notes ol > li.elsewhere > .where::before { content: 'Not on this page.'; color: #b45309; }
+  html.dark .notes ol > li.elsewhere > .where::before { color: #fbbf24; }
 </style>
 </head>
 <body data-show="proposed" data-w="desktop">
@@ -38,9 +46,9 @@
 <div class="review-bar">
   <a href="../">← All mock-ups</a>
   <span class="rb-title">Help docs page style</span>
-  <span class="t-meta" style="color:#9ca3af">December 15, 2026 · docs.clarastudio.ai home, guide and FAQ</span>
+  <span class="t-meta" style="color:#9ca3af">December 15, 2026 · docs.clarastudio.ai home, two guides and FAQ</span>
   <span class="rb-spacer"></span>
-  <span class="seg" role="group" aria-label="Page"><button data-page-set="home">Home</button><button data-page-set="guide">Guide</button><button data-page-set="faq">FAQ</button></span>
+  <span class="seg" role="group" aria-label="Page"><button data-page-set="home">Home</button><button data-page-set="guide">Guide</button><button data-page-set="faq">FAQ</button><button data-page-set="mcp">MCP connector</button></span>
   <span class="seg" role="group" aria-label="Variant"><button data-set="show:current">Current</button><button data-set="show:proposed">Proposed</button><button data-set="show:split">Side by side</button></span>
   <span class="seg" role="group" aria-label="Width"><button data-w-set="desktop">Desktop</button><button data-w-set="tablet">Tablet</button><button data-w-set="phone">Phone</button></span>
   <span class="seg" role="group" aria-label="Theme"><button data-set="theme:light">Light</button><button data-set="theme:dark">Dark</button></span>
@@ -59,12 +67,12 @@
 </div>
 <aside class="notes">
   <h2>What changed and why</h2>
-  <p class="notes-sub">Four ideas from the clarastudio.ai page, tried on the help docs: a thread line, blocks that appear as you scroll, lists as ruled rows, and screenshots as a joined pair of cards. The Current view is an exact copy of today's live page. The Proposed view is that same page with one extra style sheet and a short script on top. Colours, type, cards, pictures and text stay as they are.</p>
+  <p class="notes-sub">Four ideas from the clarastudio.ai page, tried on the help docs: a thread line, blocks that appear as you scroll, lists as ruled rows, and screenshots as a joined pair of cards. The Current view is a copy of today's live page (the connector page's pictures are cropped and have account details removed). The Proposed view is that same page with one extra style sheet and a short script on top. Colours, type, cards, pictures and text stay as they are.</p>
   <ol>
-    <li><b>A thread line links the sections, with a ring on every section heading.</b> On the home page it runs down the left margin from "Get started" to the tutorials. On a guide and on the FAQ it runs between the page list and the article. Each stretch draws itself once, when its section scrolls into view, and its ring pops in. <span class="why">The marketing page uses this line to tie its sections together. On a long guide the rings also show where each section starts. Today only grey rules separate the sections.</span><span class="where">Home, Guide and FAQ</span></li>
-    <li><b>Blocks appear as you scroll.</b> Headings, the two intro columns, the guide cards and the tutorial rows fade in and rise 20px in half a second, one after another. Each block does it once. <span class="why">Today the docs have no motion at all, so the page feels flatter than the marketing page a reader just came from. It is left off guides and the FAQ on purpose: text there must already be in place when a link jumps to a section.</span><span class="where">Home only</span></li>
-    <li><b>Lists become ruled rows.</b> On the home page the three tutorials are full-width rows: icon, bold title, grey explanation and an arrow, with a dark rule on top. On the FAQ each question is a row between thin lines with a plus sign that turns into a cross, and the answer opens under it. <span class="why">This is how the marketing page lists its five problems and its own questions. Today the tutorials are three small columns, and every FAQ question is a tinted box with a border, which is heavy when thirty of them are stacked.</span><span class="where">Home and FAQ</span></li>
-    <li><b>A screenshot beside its text becomes a joined pair of cards.</b> The text sits in a white card and the picture in a tinted card next to it, with a short line and two dots tying them together, as in the marketing page's paired cards. On a phone the two stack and the line turns vertical. It is shown on two pictures in the Dashboard guide: the phone view, which already sits beside its text today, and the "no workspace yet" picture, which today sits under its paragraph. <span class="why">The pair makes clear which sentence a picture belongs to. It works best when the text and the picture are about the same height, as in the second pair. The first pair shows the weak spot: one sentence beside a tall picture leaves the text card half empty. Full-width screenshots stay as they are, since they need the whole width.</span><span class="where">Guide (scroll to "What You'll See")</span></li>
+    <li data-n="1"><b>A thread line links the sections, with a ring on every section heading.</b> On the home page it runs down the left margin from "Get started" to the tutorials. On a guide and on the FAQ it runs between the page list and the article. Each stretch draws itself once, when its section scrolls into view, and its ring pops in. <span class="why">The marketing page uses this line to tie its sections together. On a long guide the rings also show where each section starts. Today only grey rules separate the sections.</span><span class="where" data-pages="home guide faq mcp">See it on: <button type="button" data-go="home">Home</button> <button type="button" data-go="guide">Guide</button> <button type="button" data-go="faq">FAQ</button> <button type="button" data-go="mcp">MCP connector</button></span></li>
+    <li data-n="2"><b>Blocks appear as you scroll.</b> Headings, the two intro columns, the guide cards and the tutorial rows fade in and rise 20px in half a second, one after another. Each block does it once. <span class="why">Today the docs have no motion at all, so the page feels flatter than the marketing page a reader just came from. It is left off guides and the FAQ on purpose: text there must already be in place when a link jumps to a section.</span><span class="where" data-pages="home">See it on: <button type="button" data-go="home">Home</button></span></li>
+    <li data-n="3"><b>Lists become ruled rows.</b> On the home page the three tutorials are full-width rows: icon, bold title, grey explanation and an arrow, with a dark rule on top. On the FAQ each question is a row between thin lines with a plus sign that turns into a cross, and the answer opens under it. <span class="why">This is how the marketing page lists its five problems and its own questions. Today the tutorials are three small columns, and every FAQ question is a tinted box with a border, which is heavy when thirty of them are stacked.</span><span class="where" data-pages="home faq">See it on: <button type="button" data-go="home">Home</button> <button type="button" data-go="faq">FAQ</button></span></li>
+    <li data-n="4"><b>A screenshot beside its text becomes a joined pair of cards.</b> The text sits in a white card and the picture in a tinted card next to it, with a short line and two dots tying them together, as in the marketing page's paired cards. On a phone the two stack and the line turns vertical. The Clara MCP connector page uses it for every step: each narrow screenshot (a window or a dialog) joins the text of its step, in the setup list and in the sign-in steps. The Dashboard guide shows it on two pictures only. <span class="why">The pair makes clear which sentence a picture belongs to. It suits step-by-step pages best, where every step is a short instruction and one picture. Two costs: a paired picture is smaller than today (about two thirds of the width, so the reader clicks to enlarge more often), and one sentence beside a tall picture leaves the text card half empty. Full-width screenshots stay as they are, since they need the whole width.</span><span class="where" data-pages="mcp guide">See it on: <button type="button" data-go="mcp">MCP connector</button> <button type="button" data-go="guide">Guide</button></span></li>
   </ol>
   <div class="note-list-plain"><b>Motion is optional for the reader</b>A visitor whose computer asks for reduced motion gets no animation: the line, the rings and every block are simply there. If the script does not load, nothing is hidden either.</div>
   <div class="note-list-plain"><b>What it takes to build</b>The whole proposal is the two files this page loads on top of the live pages: <code>site/proposed.css</code> and <code>site/proposed.js</code>. No page text changes.</div>
@@ -75,7 +83,7 @@
       <li>Looping animations and the marketing page's fixed dark bands: they distract on pages people read, and the docs already have a dark theme.</li>
     </ul>
   </div>
-  <div class="note-list-plain"><b>Try it</b>Page switches between the home page, a guide and the FAQ. Scroll inside the page to see the line draw; Replay motion starts it again. Side by side scrolls both views together. Width shows a tablet and a phone. Links to the three pages work inside the frame; other links open the live site.</div>
+  <div class="note-list-plain"><b>Try it</b>Each note has a "See it on" button that opens the right page at that change; a note that is greyed out is not on the page you are looking at (the home page has no screenshots, so note 4 lives on the MCP connector page and the Guide page). Page switches between the home page, the Dashboard guide, the FAQ and the Clara MCP connector page. Scroll inside the page to see the line draw; Replay motion starts it again. Side by side scrolls both views together. Width shows a tablet and a phone. Links to the three pages work inside the frame; other links open the live site.</div>
 </aside>
 </div>
 
@@ -86,10 +94,13 @@
     get(k, d) { try { return localStorage.getItem('jm-hdps-' + k) || d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('jm-hdps-' + k, v); } catch { /* private mode */ } },
   };
-  const PAGES = ['home', 'guide', 'faq'];
+  const PAGES = ['home', 'guide', 'faq', 'mcp'];
   const WIDTHS = { desktop: 1280, tablet: 820, phone: 390 };
   const bar = document.querySelector('.review-bar');
   const frames = Array.from(document.querySelectorAll('iframe[data-frame]'));
+  // A link can open a given page and note: index.html?page=mcp&note=4
+  const asked = new URLSearchParams(location.search);
+  if (PAGES.includes(asked.get('page'))) store.set('page', asked.get('page'));
   let page = PAGES.includes(store.get('page', 'home')) ? store.get('page', 'home') : 'home';
   let width = WIDTHS[store.get('w', 'desktop')] ? store.get('w', 'desktop') : 'desktop';
   let run = 0;
@@ -100,9 +111,17 @@
   function src(frame, hash) {
     return 'site/' + page + '.html?v=' + frame.dataset.frame + '&theme=' + theme() + '&pins=' + (pins() ? 1 : 0) + '&r=' + run + (hash || '');
   }
+  let goPin = Number(asked.get('note')) || 0;
+  function markNotes() {
+    document.querySelectorAll('.notes .where[data-pages]').forEach((w) => {
+      w.closest('li').classList.toggle('elsewhere', !w.dataset.pages.split(' ').includes(page));
+      w.querySelectorAll('[data-go]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.go === page)));
+    });
+  }
   function load(hash) {
     frames.forEach((f) => { f.dataset.scale = ''; f.src = src(f, hash); });
     document.querySelectorAll('[data-page-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pageSet === page)));
+    markNotes();
   }
   function send(frame) {
     if (!frame.contentWindow) return;
@@ -134,7 +153,14 @@
     if (p) { page = p.dataset.pageSet; store.set('page', page); load(); return; }
     const w = e.target.closest('[data-w-set]');
     if (w) { width = w.dataset.wSet; store.set('w', width); layout(); return; }
-    if (e.target.closest('[data-replay]')) { run += 1; load(); }
+    if (e.target.closest('[data-replay]')) { run += 1; load(); return; }
+    const go = e.target.closest('[data-go]');
+    if (go) {
+      // Pins exist only in the Proposed view: leave Current, then open the page at that note's pin.
+      if (document.body.dataset.show === 'current') document.querySelector('[data-set="show:proposed"]').click();
+      goPin = Number(go.closest('li').dataset.n);
+      page = go.dataset.go; store.set('page', page); run += 1; load();
+    }
   });
 
   window.addEventListener('message', (e) => {
@@ -142,7 +168,10 @@
     if (!m || !m.jm) return;
     const from = frames.find((f) => f.contentWindow === e.source);
     if (!from) return;
-    if (m.type === 'ready') { from.dataset.scale = ''; layout(); send(from); }
+    if (m.type === 'ready') {
+      from.dataset.scale = ''; layout(); send(from);
+      if (goPin && from.dataset.frame === 'proposed') { from.contentWindow.postMessage({ jm: true, type: 'goPin', n: goPin }, '*'); goPin = 0; }
+    }
     else if (m.type === 'scroll') {
       if (document.body.dataset.show !== 'split') return;
       frames.forEach((f) => { if (f !== from && f.contentWindow) f.contentWindow.postMessage({ jm: true, type: 'scrollTo', y: m.y }, '*'); });

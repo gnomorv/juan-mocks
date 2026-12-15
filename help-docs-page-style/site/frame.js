@@ -36,6 +36,15 @@
       state.pins = m.pins;
       if (m.scale) root.style.setProperty('--jm-pin-scale', String(Math.min(2.4, 1 / m.scale)));
       apply();
+    } else if (m.type === 'goPin') {
+      // Open at the numbered change. Pictures above it load late and push it down, so aim again.
+      var want = String(m.n);
+      var aim = function () {
+        var pin = Array.prototype.filter.call(document.querySelectorAll('.jm-pin'), function (p) { return p.textContent === want; })[0];
+        if (pin && pin.parentElement) pin.parentElement.scrollIntoView({ block: 'center', behavior: 'instant' });
+      };
+      document.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+      [0, 350, 900, 1600].forEach(function (ms) { setTimeout(aim, ms); });
     } else if (m.type === 'scrollTo') {
       quietUntil = Date.now() + 160;
       window.scrollTo({ top: m.y, left: 0, behavior: 'instant' });
@@ -67,6 +76,19 @@
     if (summary && summary.parentElement.hasAttribute('data-collapsed')) {
       e.preventDefault();
       toggleDetails(summary.parentElement);
+      return;
+    }
+
+    var tab = t.closest('[role="tab"]');
+    if (tab) {
+      var tabs = Array.prototype.slice.call(tab.parentElement.children);
+      var panels = tab.closest('.tabs-container').querySelectorAll(':scope > div > [role="tabpanel"]');
+      tabs.forEach(function (el, i) {
+        var on = el === tab;
+        el.setAttribute('aria-selected', String(on));
+        el.classList.toggle('tabs__item--active', on);
+        if (panels[i]) panels[i].hidden = !on;
+      });
       return;
     }
 
