@@ -6,6 +6,7 @@ Juan Arce's collection of front-end mock-ups for Clara Studio, served with GitHu
 
 | Mock-up | Path | Notes |
 |---|---|---|
+| Help docs header in the marketing site's style | [/help-docs-header/](https://gnomorv.github.io/juan-mocks/help-docs-header/) | Header of docs.clarastudio.ai, current vs proposed: a copy of the clarastudio.ai header (hover, buttons, Menu button on small screens), no light/dark button at the top, the docs follow the reader's system with a choice in the footer; own Width control (desktop, tablet, phone) |
 | Help docs: setup steps by device and operating system | [/help-docs-platform-selector/](https://gnomorv.github.io/juan-mocks/help-docs-platform-selector/) | Options, not a screen mock-up: seven ways to show setup steps per device and operating system on a help page, with a comparison table; own tabs, no review bar; sample steps |
 | Help docs updates with ADP: slides | [/help-docs-adp-slides/](https://gnomorv.github.io/juan-mocks/help-docs-adp-slides/) | Slide deck, not a screen mock-up: 11 slides presenting the proposal to make the help docs part of ADP; own slide viewer, no review bar |
 | Help docs and ADP: the whole picture | [/help-docs-adp-overview/](https://gnomorv.github.io/juan-mocks/help-docs-adp-overview/) | Overview, not a screen mock-up: joins the four ADP and User Guide pages in one reading order, with the status of every piece; concept page |

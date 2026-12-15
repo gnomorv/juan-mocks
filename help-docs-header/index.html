@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help Docs Header</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/mockup.css">
+<style>
+  /* The help docs site (docs.clarastudio.ai). Current values are the live site's own;
+     proposed values are the marketing site's header (its .hdr, .nav-a, .btn-sm, .btn-ghost). */
+  .stage { background: #e5e7eb; padding: 0; min-height: calc(100vh - 49px); }
+  html.dark .stage { background: #050507; }
+  body[data-w='tablet'] .stage, body[data-w='phone'] .stage { padding: 24px 0; }
+  .site { --ink: #151720; --muted: #535d69; --cyan: #30afd5; --teal: #096982; --line: #dce0e5; --paper: #fff;
+    container-type: inline-size; margin: 0 auto; background: var(--paper); color: var(--ink);
+    font: 400 16px/1.55 'Plus Jakarta Sans', 'Avenir Next', system-ui, sans-serif; }
+  html.dark .site { --ink: #d4d6e3; --muted: #959fab; --cyan: #2cadd4; --teal: #75dbf5; --line: #272d35; --paper: #101216; }
+  body[data-w='tablet'] .site { max-width: 820px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+  body[data-w='phone'] .site { max-width: 390px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+  .site * { box-sizing: border-box; }
+  .site a { color: inherit; text-decoration: none; }
+  .site .icon { display: inline-block; width: 20px; height: 20px; vertical-align: middle; flex: none; }
+  .site .wrap { width: min(1184px, calc(100% - clamp(40px, 9cqw, 144px))); margin: 0 auto; }
+  .site .wordmark { display: block; width: 133px; height: auto; color: #151720; }
+  html.dark .site .wordmark { color: #e6e9f0; }
+  .site .pin { position: absolute; z-index: 3; margin: 0; }
+
+  /* Shared masthead frame */
+  .mast { border-bottom: 1px solid var(--line); }
+  .mast .wrap, .brand, .nav { display: flex; align-items: center; }
+  .mast .wrap { position: relative; min-height: 70px; gap: 42px; }
+  .brand { flex: none; gap: 13px; }
+  .brand-divider { width: 1px; height: 20px; background: #cdd3d9; transform: rotate(14deg); }
+  html.dark .brand-divider { background: #323a41; }
+  .brand-tag { font-size: 14.7px; font-weight: 600; color: var(--muted); }
+  .nav { position: relative; align-self: stretch; gap: 26px; }
+  .nav a { display: grid; align-items: center; position: relative; font-size: 14px; font-weight: 500; color: #454b57; }
+  html.dark .nav a { color: #9ca6b2; }
+  .site .nav a[aria-current] { color: var(--ink); }
+  .site .short { display: none; }
+
+  /* Current: the live header */
+  .cur .nav a[aria-current]::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--cyan); }
+  .cur .nav a:hover, .cur .app-link:hover, .foot-inner a:hover { color: var(--teal); }
+  .cur .nav a.site-link { display: flex; align-items: center; gap: 6px; }
+  .cur .nav a.site-link .icon { width: 14px; height: 14px; }
+  .cur .mast-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .cur .app-link { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; border: 1px solid #cfd5da; padding: 8px 13px; border-radius: 9px; }
+  html.dark .cur .app-link { border-color: #313940; }
+  .cur .app-link .icon { width: 16px; height: 16px; }
+  .cur .theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #cfd5da; border-radius: 9px; background: transparent; color: #4b5561; cursor: pointer; }
+  .cur .theme-toggle:hover { color: var(--teal); }
+  .cur .theme-toggle .icon { width: 17px; height: 17px; }
+  .cur .theme-toggle .sun, html.dark .cur .theme-toggle .moon { display: none; }
+  html.dark .cur .theme-toggle .sun { display: block; }
+  html.dark .cur .theme-toggle { border-color: #3a414d; color: #aab3c0; }
+  @container (max-width: 900px) {
+    .cur .mast .wrap { gap: 26px; }
+    .cur .nav { gap: 16px; }
+  }
+  @container (max-width: 740px) {
+    .cur .mast .wrap { flex-wrap: wrap; gap: 0; min-height: 0; padding-top: 12px; }
+    .cur .wordmark { width: 122px; }
+    .cur .brand { gap: 9px; }
+    .cur .app-link { font-size: 13px; padding: 6px 9px; }
+    .cur .nav { order: 3; width: 100%; gap: 21px; margin-top: 7px; }
+    .cur .nav a { padding: 9px 0; }
+  }
+  @container (max-width: 545px) {
+    .cur .nav { gap: 16px; }
+    .cur .nav a.site-link .long, .cur .nav a.site-link .icon { display: none; }
+    .cur .nav a.site-link .short { display: inline; }
+    .cur .theme-toggle { width: 31px; height: 31px; }
+  }
+
+  /* Proposed: the clarastudio.ai header, with the values measured on the live page */
+  .pro .mast { position: sticky; top: var(--bar-h, 49px); z-index: 5; background: var(--paper); }
+  .pro .mast .wrap { min-height: 76px; }
+  .pro .nav { align-self: center; gap: 32px; }
+  .pro .nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pro .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--cyan); transform: scaleX(0); transform-origin: left; transition: transform .18s cubic-bezier(.2,.7,.2,1); }
+  .pro .nav a:hover { color: var(--ink); }
+  .pro .nav a:hover::after, .pro .nav a[aria-current]::after { transform: scaleX(1); }
+  .pro .mast-actions { position: relative; display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .site .mbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 20px; border: 0; border-radius: 9px; background: #151720; color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .18s cubic-bezier(.2,.7,.2,1), color .18s cubic-bezier(.2,.7,.2,1); }
+  .site .mbtn:hover { background: #085870; color: #fff; }
+  .site .mbtn .icon { width: 16px; height: 16px; }
+  .site .mbtn.ghost { background: transparent; color: #151720; box-shadow: inset 0 0 0 1.5px #151720; }
+  .site .mbtn.ghost:hover { background: #151720; color: #fff; }
+  html.dark .site .mbtn { background: #f3f5f8; color: #151720; }
+  html.dark .site .mbtn:hover { background: #7dd0e8; color: #151720; }
+  html.dark .site .mbtn.ghost { background: transparent; color: #f3f5f8; box-shadow: inset 0 0 0 1.5px #959ead; }
+  html.dark .site .mbtn.ghost:hover { background: #f3f5f8; color: #151720; }
+  html.dark .pro .menu-panel a.panel-link { color: #9ca6b2; }
+  html.dark .pro .menu-panel a.panel-link[aria-current] { color: var(--ink); }
+  .pro .menu-btn { display: none; gap: 8px; padding: 0 16px 0 18px; }
+  .pro .menu-btn .icon { width: 20px; height: 20px; }
+  .pro .menu-panel, .pro .pin-menu { display: none; }
+  @container (max-width: 1000px) {
+    .pro .mast .wrap { gap: 26px; }
+    .pro .nav { gap: 18px; }
+    .pro .mast-actions { gap: 8px; }
+    .pro .mast-actions .mbtn { padding: 0 16px; }
+  }
+  /* The marketing site folds its menu behind a Menu button at 1050px; four short
+     docs links fit down to 900px, so the docs fold there. */
+  @container (max-width: 900px) {
+    .pro .mast .wrap { min-height: 64px; gap: 12px; }
+    .pro .wordmark { width: 122px; }
+    .pro .brand { gap: 9px; }
+    .pro .nav, .pro .mast-actions .site-btn, .pro .pin-row { display: none; }
+    .pro .menu-btn { display: inline-flex; }
+    .pro .pin-menu { display: inline-grid; }
+    .pro .menu-panel.open { display: block; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 24px 32px -24px rgba(21,23,32,.25); padding: 8px 0 24px; }
+    .pro .menu-panel .panel-in { width: min(1184px, calc(100% - clamp(40px, 9cqw, 144px))); margin: 0 auto; }
+    .pro .menu-panel a.panel-link { display: flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 500; color: #454b57; border-bottom: 1px solid var(--line); }
+    .pro .menu-panel a.panel-link:first-child { border-top: 1px solid var(--line); }
+    .pro .menu-panel a.panel-link[aria-current] { color: var(--ink); }
+    .pro .menu-panel .mbtn { display: flex; width: 100%; height: 52px; margin-top: 12px; }
+    .pro .menu-panel .mbtn.ghost { margin-top: 20px; }
+    .pro .menu-panel .panel-app { display: none; }
+  }
+  @container (max-width: 545px) {
+    .pro .mast-actions .app-btn { display: none; }
+    .pro .menu-panel .panel-app { display: flex; }
+  }
+
+  /* Page body: a short stand-in for the home page, the same in both views */
+  .hero { background: #151720; color: #fff; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 80% 57%, #1b333d 0%, transparent 53%); }
+  .hero .wrap { position: relative; padding-block: clamp(34px, 3.8cqw, 64px); }
+  .hero h1 { margin: 0; font-weight: 600; font-size: clamp(40px, 5.4cqw, 80px); line-height: 1.04; letter-spacing: -.063em; }
+  .hero h1 span { display: block; color: #8bdaf0; }
+  .hero p { max-width: 42ch; margin: 17px 0 0; font-size: 16.7px; line-height: 1.65; color: #d1d7df; }
+  .rows { padding-block: 34px 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .row-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .row-card b { display: block; font-size: 15px; }
+  .row-card span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+  @container (max-width: 740px) { .rows { grid-template-columns: 1fr; } }
+
+  /* Footer */
+  .site footer { border-top: 1px solid var(--line); }
+  .foot-inner { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; padding-block: 24px; font-size: 13px; color: var(--muted); }
+  .foot-brand { display: flex; align-items: center; gap: 13px; white-space: nowrap; }
+  .foot-brand .wordmark { width: 122px; }
+  .foot-divider { width: 1px; height: 18px; background: #99a4ad; }
+  html.dark .foot-divider { background: #59656e; }
+  .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  .foot-theme { position: relative; display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--line); }
+  .foot-theme button { height: 26px; padding: 0 11px; border: 0; border-radius: 6px; background: transparent; color: inherit; font-family: inherit; font-size: 12.2px; font-weight: 600; line-height: 1; cursor: pointer; }
+  .foot-theme button:hover { color: var(--ink); }
+  .foot-theme button[aria-pressed='true'] { background: #151720; color: #fff; }
+  html.dark .foot-theme button[aria-pressed='true'] { background: #f3f5f8; color: #151720; }
+
+  /* Notes: plain boxes under the numbered list */
+  .notes .note-list-plain { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; }
+  html.dark .notes .note-list-plain { background: #16161e; border-color: #27272f; }
+  .notes .note-list-plain b { display: block; margin-bottom: 4px; color: #111827; }
+  .notes .asked { list-style: none; margin: 6px 0 0; padding: 0; }
+  .notes .asked li { position: relative; margin: 0 0 8px; padding-left: 22px; counter-increment: none; }
+  .notes .asked li::before { content: '✓'; position: absolute; left: 0; top: 0; width: auto; height: auto; background: none; color: #15803d; font-weight: 700; border-radius: 0; }
+  html.dark .notes .asked li::before { color: #4ade80; }
+  .notes .asked li span { display: block; font-weight: 600; color: #111827; }
+  html.dark .notes .asked li span { color: #f9fafb; }
+  .notes .theme-note { border-color: #d97706; }
+  html.dark .notes .theme-note { border-color: #b45309; }
+  html.dark .notes .note-list-plain b { color: #f9fafb; }
+</style>
+</head>
+<body data-show="proposed" data-w="desktop">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="wm" viewBox="0 0 502.1 120"><g transform="translate(4 9) scale(.36)"><g fill="#30AFD5"><path d="M 76,65 C 38,76 16,106 16,149 L 16,199 C 16,239 43,264 84,264 L 254,264 C 270,264 280,254 280,239 L 280,223 C 280,208 269,198 254,198 L 146,198 C 99,198 76,175 76,130 Z"/><path d="M 90,68 C 90,29 116,8 154,8 L 222,8 C 259,8 280,30 280,62 L 280,67 C 280,76 274,81 263,81 L 191,81 C 139,81 105,113 100,158 C 93,147 90,134 90,118 Z"/></g></g><g fill="currentColor"><path transform="translate(128.000 82) scale(0.027832 -0.027832)" d="M1372 82Q1266 27 1151.0 -1.0Q1036 -29 911 -29Q538 -29 320.0 179.5Q102 388 102 745Q102 1103 320.0 1311.5Q538 1520 911 1520Q1036 1520 1151.0 1492.0Q1266 1464 1372 1409V1100Q1265 1173 1161.0 1207.0Q1057 1241 942 1241Q736 1241 618.0 1109.0Q500 977 500 745Q500 514 618.0 382.0Q736 250 942 250Q1057 250 1161.0 284.0Q1265 318 1372 391Z"/><path transform="translate(169.832 82) scale(0.027832 -0.027832)" d="M172 1556H530V0H172Z"/><path transform="translate(189.370 82) scale(0.027832 -0.027832)" d="M674 504Q562 504 505.5 466.0Q449 428 449 354Q449 286 494.5 247.5Q540 209 621 209Q722 209 791.0 281.5Q860 354 860 463V504ZM1221 639V0H860V166Q788 64 698.0 17.5Q608 -29 479 -29Q305 -29 196.5 72.5Q88 174 88 336Q88 533 223.5 625.0Q359 717 649 717H860V745Q860 830 793.0 869.5Q726 909 584 909Q469 909 370.0 886.0Q271 863 186 817V1090Q301 1118 417.0 1132.5Q533 1147 649 1147Q952 1147 1086.5 1027.5Q1221 908 1221 639Z"/><path transform="translate(227.833 82) scale(0.027832 -0.027832)" d="M1004 815Q957 837 910.5 847.5Q864 858 817 858Q679 858 604.5 769.5Q530 681 530 516V0H172V1120H530V936Q599 1046 688.5 1096.5Q778 1147 903 1147Q921 1147 942.0 1145.5Q963 1144 1003 1139Z"/><path transform="translate(255.944 82) scale(0.027832 -0.027832)" d="M674 504Q562 504 505.5 466.0Q449 428 449 354Q449 286 494.5 247.5Q540 209 621 209Q722 209 791.0 281.5Q860 354 860 463V504ZM1221 639V0H860V166Q788 64 698.0 17.5Q608 -29 479 -29Q305 -29 196.5 72.5Q88 174 88 336Q88 533 223.5 625.0Q359 717 649 717H860V745Q860 830 793.0 869.5Q726 909 584 909Q469 909 370.0 886.0Q271 863 186 817V1090Q301 1118 417.0 1132.5Q533 1147 649 1147Q952 1147 1086.5 1027.5Q1221 908 1221 639Z"/><path transform="translate(312.526 82) scale(0.027832 -0.027832)" d="M1096 1444V1247Q981 1302 879.0 1329.0Q777 1356 682 1356Q517 1356 427.5 1292.0Q338 1228 338 1110Q338 1011 397.5 960.5Q457 910 623 879L745 854Q971 811 1078.5 702.5Q1186 594 1186 412Q1186 195 1040.5 83.0Q895 -29 614 -29Q508 -29 388.5 -5.0Q269 19 141 66V274Q264 205 382.0 170.0Q500 135 614 135Q787 135 881.0 203.0Q975 271 975 397Q975 507 907.5 569.0Q840 631 686 662L563 686Q337 731 236.0 827.0Q135 923 135 1094Q135 1292 274.5 1406.0Q414 1520 659 1520Q764 1520 873.0 1501.0Q982 1482 1096 1444Z"/><path transform="translate(348.708 82) scale(0.027832 -0.027832)" d="M375 1438V1120H754V977H375V369Q375 232 412.5 193.0Q450 154 565 154H754V0H565Q352 0 271.0 79.5Q190 159 190 369V977H55V1120H190V1438Z"/><path transform="translate(371.057 82) scale(0.027832 -0.027832)" d="M174 442V1120H358V449Q358 290 420.0 210.5Q482 131 606 131Q755 131 841.5 226.0Q928 321 928 485V1120H1112V0H928V172Q861 70 772.5 20.5Q684 -29 567 -29Q374 -29 274.0 91.0Q174 211 174 442ZM637 1147Z"/><path transform="translate(407.183 82) scale(0.027832 -0.027832)" d="M930 950V1556H1114V0H930V168Q872 68 783.5 19.5Q695 -29 571 -29Q368 -29 240.5 133.0Q113 295 113 559Q113 823 240.5 985.0Q368 1147 571 1147Q695 1147 783.5 1098.5Q872 1050 930 950ZM303 559Q303 356 386.5 240.5Q470 125 616 125Q762 125 846.0 240.5Q930 356 930 559Q930 762 846.0 877.5Q762 993 616 993Q470 993 386.5 877.5Q303 762 303 559Z"/><path transform="translate(443.365 82) scale(0.027832 -0.027832)" d="M193 1120H377V0H193ZM193 1556H377V1323H193Z"/><path transform="translate(459.201 82) scale(0.027832 -0.027832)" d="M627 991Q479 991 393.0 875.5Q307 760 307 559Q307 358 392.5 242.5Q478 127 627 127Q774 127 860.0 243.0Q946 359 946 559Q946 758 860.0 874.5Q774 991 627 991ZM627 1147Q867 1147 1004.0 991.0Q1141 835 1141 559Q1141 284 1004.0 127.5Q867 -29 627 -29Q386 -29 249.5 127.5Q113 284 113 559Q113 835 249.5 991.0Q386 1147 627 1147Z"/></g></symbol>
+<symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></symbol>
+</defs></svg>
+
+<div class="review-bar">
+  <a href="../">← All mock-ups</a>
+  <span class="rb-title">Help docs header</span>
+  <span class="t-meta" style="color:#9ca3af">December 15, 2026 · docs.clarastudio.ai, every page</span>
+  <span class="rb-spacer"></span>
+  <span class="seg" role="group" aria-label="Variant"><button data-set="show:current">Current</button><button data-set="show:proposed">Proposed</button><button data-set="show:split">Side by side</button></span>
+  <span class="seg" role="group" aria-label="Width"><button data-w-set="desktop">Desktop</button><button data-w-set="tablet">Tablet</button><button data-w-set="phone">Phone</button></span>
+  <span class="seg" role="group" aria-label="Theme"><button data-set="theme:light">Light</button><button data-set="theme:dark">Dark</button></span>
+  <span class="seg" role="group" aria-label="Notes"><button data-set="notes:on">Notes on</button><button data-set="notes:off">Off</button></span>
+</div>
+
+<div class="review-layout">
+<div class="split-wrap">
+
+  <div data-variant="current" class="cur"><div class="variant-tag">Current</div>
+  <div class="stage"><div class="site">
+    <header class="mast"><div class="wrap">
+      <a class="brand" href="#" aria-label="Clara Studio Docs home"><svg class="wordmark" viewBox="0 0 502.1 120" aria-hidden="true"><use href="#wm"/></svg><span class="brand-divider" aria-hidden="true"></span><span class="brand-tag">Docs</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#" aria-current="page">Overview</a>
+        <a href="#">Guides</a>
+        <a href="#">Tutorials</a>
+        <a href="#">FAQ</a>
+        <a class="site-link" href="#"><span class="long">clarastudio.ai</span><span class="short">Website</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </nav>
+      <div class="mast-actions">
+        <a class="app-link" href="#">Open Studio <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <button type="button" class="theme-toggle" data-theme-flip aria-label="Switch between light and dark theme" title="Switch between light and dark theme">
+          <svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+        </button>
+      </div>
+    </div></header>
+    <section class="hero"><div class="wrap"><h1>Clara Studio<span>field guide.</span></h1><p>Keep each client’s brief in Documents, record decisions in Questions, and track the next steps on your issue board.</p></div></section>
+    <div class="wrap rows">
+      <div class="row-card"><b>Guides</b><span>One page for each part of the app.</span></div>
+      <div class="row-card"><b>Tutorials</b><span>Practice on a sample workspace.</span></div>
+      <div class="row-card"><b>FAQ</b><span>Short answers to common questions.</span></div>
+    </div>
+    <footer><div class="wrap foot-inner">
+      <span class="foot-brand"><svg class="wordmark" viewBox="0 0 502.1 120" aria-hidden="true"><use href="#wm"/></svg><span class="foot-divider" aria-hidden="true"></span><span>A XAJEET product</span></span>
+      <span class="foot-links"><a href="#">clarastudio.ai</a><span>© 2026 XAJEET, Inc.</span></span>
+    </div></footer>
+  </div></div>
+  </div>
+
+  <div data-variant="proposed" class="pro"><div class="variant-tag">Proposed</div>
+  <div class="stage"><div class="site">
+    <header class="mast"><div class="wrap">
+      <a class="brand" href="#" aria-label="Clara Studio Docs home"><svg class="wordmark" viewBox="0 0 502.1 120" aria-hidden="true"><use href="#wm"/></svg><span class="brand-divider" aria-hidden="true"></span><span class="brand-tag">Docs</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#" aria-current="page">Overview</a>
+        <a href="#">Guides</a>
+        <a href="#">Tutorials</a>
+        <a href="#">FAQ</a>
+        <span class="pin" style="right:-24px;top:50%;transform:translateY(-50%)">1</span>
+      </nav>
+      <div class="mast-actions">
+        <a class="mbtn ghost site-btn" href="#">clarastudio.ai <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="mbtn app-btn" href="#">Open Studio <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <button type="button" class="mbtn ghost menu-btn" data-menu aria-expanded="false" aria-controls="pro-menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+        <span class="pin pin-row" style="right:-10px;top:-10px">2</span>
+        <span class="pin pin-menu" style="right:-10px;top:-10px">3</span>
+      </div>
+    </div>
+    <div class="menu-panel" id="pro-menu"><div class="panel-in">
+      <a class="panel-link" href="#" aria-current="page">Overview</a>
+      <a class="panel-link" href="#">Guides</a>
+      <a class="panel-link" href="#">Tutorials</a>
+      <a class="panel-link" href="#">FAQ</a>
+      <a class="mbtn ghost" href="#">clarastudio.ai <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="mbtn panel-app" href="#">Open Studio <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div></div>
+    </header>
+    <section class="hero"><div class="wrap"><h1>Clara Studio<span>field guide.</span></h1><p>Keep each client’s brief in Documents, record decisions in Questions, and track the next steps on your issue board.</p></div></section>
+    <div class="wrap rows">
+      <div class="row-card"><b>Guides</b><span>One page for each part of the app.</span></div>
+      <div class="row-card"><b>Tutorials</b><span>Practice on a sample workspace.</span></div>
+      <div class="row-card"><b>FAQ</b><span>Short answers to common questions.</span></div>
+    </div>
+    <footer><div class="wrap foot-inner">
+      <span class="foot-brand"><svg class="wordmark" viewBox="0 0 502.1 120" aria-hidden="true"><use href="#wm"/></svg><span class="foot-divider" aria-hidden="true"></span><span>A XAJEET product</span></span>
+      <span class="foot-links"><a href="#">clarastudio.ai</a><span>© 2026 XAJEET, Inc.</span>
+        <span class="foot-theme" role="group" aria-label="Theme"><button type="button" data-choice="system" aria-pressed="true">System</button><button type="button" data-choice="light" aria-pressed="false">Light</button><button type="button" data-choice="dark" aria-pressed="false">Dark</button><span class="pin" style="right:-8px;top:-12px">4</span></span>
+      </span>
+    </div></footer>
+  </div></div>
+  </div>
+
+</div>
+<aside class="notes">
+  <h2>What changed and why</h2>
+  <p class="notes-sub">The help docs header becomes a copy of the clarastudio.ai header, so a reader who moves between the two sites sees one header. Every value in the Proposed view was measured on the live marketing page. Today the two differ in the buttons, the hover, the mark for the current page, the height and the phone layout.</p>
+  <ol>
+    <li><b>The menu takes the marketing hover and stays on the left.</b> Hovering a link slides a thin cyan line under it and darkens the text; the same line stays under the page you are on. The header is 76px tall and stays at the top while you scroll. <span class="why">Today the current page has a thick bar on the header's bottom edge, hover turns the text teal, the header is 70px and scrolls away. The font, size and grey already match. The marketing menu sits on the right; the request keeps the docs menu on the left.</span></li>
+    <li><b>The two ways out are the marketing buttons.</b> "clarastudio.ai" leaves the menu and becomes the outline button (as "Sign in"); "Open Studio" becomes the solid dark button (as "Request early access"). Both are 44px tall with 9px corners. <span class="why">Today "clarastudio.ai" is a fifth menu item, and "Open Studio" is a smaller button with a thin grey border.</span></li>
+    <li><b>Below 900px the menu folds behind a "Menu" button.</b> Pressing it opens the marketing site's panel: one link per row, then the buttons at full width. Choose Tablet or Phone above and press Menu. <span class="why">Today the docs put the menu on a second row instead, and the header is wider than the page on a small tablet.</span></li>
+    <li><b>The light/dark button leaves the header; the docs follow the reader's system.</b> A reader whose computer is in dark mode gets the dark docs, and the rest get the light ones, without pressing anything. A small System / Light / Dark choice sits in the footer for anyone who wants the other one; it is kept once chosen. <span class="why">The marketing header has no such button, so the docs header matches it. Today the docs open in light for everyone, whatever their computer uses.</span></li>
+  </ol>
+  <div class="note-list-plain"><b>What was asked, and what the Proposed view does</b>
+    <ul class="asked">
+      <li><span>Menu in the style of the marketing website</span>Done: its hover, height, buttons and Menu button (1, 2, 3).</li>
+      <li><span>Docs menu aligned left</span>Done. It already was; the marketing menu is on the right.</li>
+      <li><span>Buttons, not a menu item, to reach clarastudio.ai</span>Done (2).</li>
+      <li><span>Light/dark button removed from the top</span>Done (4).</li>
+      <li><span>Theme changes with the visitor's system</span>Done (4).</li>
+      <li><span>Theme choice in the footer</span>Done (4).</li>
+    </ul>
+  </div>
+  <div class="note-list-plain theme-note"><b>Light and dark: the one point that cannot match the marketing site</b>clarastudio.ai has only a light theme. It has no dark version and no theme choice, and it does not read the visitor's system. The docs have both themes, and the request is to follow the system. So a reader with a dark computer sees the marketing site in light and the docs in dark. The only way to make the two the same is to remove the dark theme from the docs.</div>
+  <div class="note-list-plain"><b>Seen while measuring the live site</b>On a small tablet today's header is wider than the page: at 820px the buttons sit past the content's right edge, and at 756px the page scrolls sideways by 42px. Choose Tablet and compare.</div>
+  <div class="note-list-plain"><b>Try it</b>Width in the bar above shows a tablet and a phone. In the footer, System sets the page to your own computer's theme; Light and Dark set it by hand. The light/dark button in the Current view works too.</div>
+</aside>
+</div>
+<script src="../assets/mockup.js"></script>
+<script>
+// Page-only controls: the width of the frame, the light/dark button drawn in the
+// Current view, and the Menu button and theme choice drawn in the Proposed view.
+(function () {
+  const bar = document.querySelector('.review-bar');
+  const setBar = () => document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  const themeButton = (v) => document.querySelector('.review-bar [data-set="theme:' + v + '"]');
+  const isDark = () => document.documentElement.classList.contains('dark');
+  const systemTheme = () => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  let followsSystem = true;
+  function paint() {
+    const w = document.body.dataset.w;
+    document.querySelectorAll('[data-w-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wSet === w)));
+    document.querySelectorAll('.foot-theme button').forEach((b) => {
+      const c = b.dataset.choice;
+      b.setAttribute('aria-pressed', String(followsSystem ? c === 'system' : c === (isDark() ? 'dark' : 'light')));
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-w-set]');
+    if (w) document.body.dataset.w = w.dataset.wSet;
+    const choice = e.target.closest('.foot-theme button');
+    if (choice) {
+      followsSystem = choice.dataset.choice === 'system';
+      themeButton(followsSystem ? systemTheme() : choice.dataset.choice).click();
+    }
+    if (e.target.closest('[data-theme-flip]')) themeButton(isDark() ? 'light' : 'dark').click();
+    const menu = e.target.closest('[data-menu]');
+    if (menu) menu.setAttribute('aria-expanded', String(document.getElementById('pro-menu').classList.toggle('open')));
+    paint();
+    setBar();
+  });
+  document.addEventListener('keydown', () => setTimeout(paint));
+  // A first visit follows the computer, as the proposal does.
+  if (isDark() !== (systemTheme() === 'dark')) themeButton(systemTheme()).click();
+  window.addEventListener('resize', setBar);
+  setBar();
+  paint();
+})();
+</script>
+</body>
+</html>
