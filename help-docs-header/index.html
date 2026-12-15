@@ -77,13 +77,13 @@
 
   /* Proposed: the clarastudio.ai header, with the values measured on the live page */
   .pro .mast { position: sticky; top: var(--bar-h, 49px); z-index: 5; background: var(--paper); }
-  .pro .mast .wrap { min-height: 76px; }
-  .pro .nav { align-self: center; gap: 32px; }
+  .pro .mast .wrap { min-height: 76px; gap: 32px; }
+  .pro .nav { align-self: center; gap: 32px; margin-left: auto; }
   .pro .nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .pro .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--cyan); transform: scaleX(0); transform-origin: left; transition: transform .18s cubic-bezier(.2,.7,.2,1); }
   .pro .nav a:hover { color: var(--ink); }
   .pro .nav a:hover::after, .pro .nav a[aria-current]::after { transform: scaleX(1); }
-  .pro .mast-actions { position: relative; display: flex; align-items: center; gap: 12px; margin-left: auto; }
+  .pro .mast-actions { position: relative; display: flex; align-items: center; gap: 12px; }
   .site .mbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 20px; border: 0; border-radius: 9px; background: #151720; color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background .18s cubic-bezier(.2,.7,.2,1), color .18s cubic-bezier(.2,.7,.2,1); }
   .site .mbtn:hover { background: #085870; color: #fff; }
   .site .mbtn .icon { width: 16px; height: 16px; }
@@ -108,6 +108,7 @@
      docs links fit down to 900px, so the docs fold there. */
   @container (max-width: 900px) {
     .pro .mast .wrap { min-height: 64px; gap: 12px; }
+    .pro .mast-actions { margin-left: auto; }
     .pro .wordmark { width: 122px; }
     .pro .brand { gap: 9px; }
     .pro .nav, .pro .mast-actions .site-btn, .pro .pin-row { display: none; }
@@ -230,7 +231,7 @@
         <a href="#">Guides</a>
         <a href="#">Tutorials</a>
         <a href="#">FAQ</a>
-        <span class="pin" style="right:-24px;top:50%;transform:translateY(-50%)">1</span>
+        <span class="pin" style="left:-28px;top:50%;transform:translateY(-50%)">1</span>
       </nav>
       <div class="mast-actions">
         <a class="mbtn ghost site-btn" href="#">clarastudio.ai <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
@@ -269,7 +270,7 @@
   <h2>What changed and why</h2>
   <p class="notes-sub">The help docs header becomes a copy of the clarastudio.ai header, so a reader who moves between the two sites sees one header. Every value in the Proposed view was measured on the live marketing page. Today the two differ in the buttons, the hover, the mark for the current page, the height and the phone layout.</p>
   <ol>
-    <li><b>The menu takes the marketing hover and stays on the left.</b> Hovering a link slides a thin cyan line under it and darkens the text; the same line stays under the page you are on. The header is 76px tall and stays at the top while you scroll. <span class="why">Today the current page has a thick bar on the header's bottom edge, hover turns the text teal, the header is 70px and scrolls away. The font, size and grey already match. The marketing menu sits on the right; the request keeps the docs menu on the left.</span></li>
+    <li><b>The menu moves to the right, next to the buttons, and takes the marketing hover.</b> Hovering a link slides a thin cyan line under it and darkens the text; the same line stays under the page you are on. The header is 76px tall and stays at the top while you scroll. <span class="why">Today the current page has a thick bar on the header's bottom edge, hover turns the text teal, the header is 70px and scrolls away. The font, size and grey already match. Today the menu sits on the left, right after "Docs"; on the marketing site it sits on the right.</span></li>
     <li><b>The two ways out are the marketing buttons.</b> "clarastudio.ai" leaves the menu and becomes the outline button (as "Sign in"); "Open Studio" becomes the solid dark button (as "Request early access"). Both are 44px tall with 9px corners. <span class="why">Today "clarastudio.ai" is a fifth menu item, and "Open Studio" is a smaller button with a thin grey border.</span></li>
     <li><b>Below 900px the menu folds behind a "Menu" button.</b> Pressing it opens the marketing site's panel: one link per row, then the buttons at full width. Choose Tablet or Phone above and press Menu. <span class="why">Today the docs put the menu on a second row instead, and the header is wider than the page on a small tablet.</span></li>
     <li><b>The light/dark button leaves the header; the docs follow the reader's system.</b> A reader whose computer is in dark mode gets the dark docs, and the rest get the light ones, without pressing anything. A small System / Light / Dark choice sits in the footer for anyone who wants the other one; it is kept once chosen. <span class="why">The marketing header has no such button, so the docs header matches it. Today the docs open in light for everyone, whatever their computer uses.</span></li>
@@ -277,7 +278,7 @@
   <div class="note-list-plain"><b>What was asked, and what the Proposed view does</b>
     <ul class="asked">
       <li><span>Menu in the style of the marketing website</span>Done: its hover, height, buttons and Menu button (1, 2, 3).</li>
-      <li><span>Docs menu aligned left</span>Done. It already was; the marketing menu is on the right.</li>
+      <li><span>Menu aligned right, as on the marketing website</span>Done (1). First asked on the left, then changed to the right.</li>
       <li><span>Buttons, not a menu item, to reach clarastudio.ai</span>Done (2).</li>
       <li><span>Light/dark button removed from the top</span>Done (4).</li>
       <li><span>Theme changes with the visitor's system</span>Done (4).</li>
