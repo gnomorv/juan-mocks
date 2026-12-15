@@ -161,6 +161,72 @@ html.px.docs-doc-id-faq article section > details .collapsibleContent_i85q {
   html.px.docs-doc-id-faq article section > details .collapsibleContent_i85q { padding-right: 0; }
 }
 
+/* 4. A screenshot beside its text becomes a joined pair of cards --------------------------- */
+
+html.px { --px-card: #fff; --px-tint: #def3fa; --px-card-shadow: 0 1px 2px rgba(21, 23, 32, .06), 0 12px 32px -12px rgba(21, 23, 32, .14); }
+html.px[data-theme='dark'] { --px-card: #171b21; --px-tint: #12303a; --px-card-shadow: 0 0 0 1px var(--line); }
+
+html.px.plugin-docs article .shot-row.shot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  margin-block: 24px 28px;
+}
+html.px.plugin-docs .shot-row > .shot-text.shot-text {
+  padding: 30px 32px 32px;
+  background: var(--px-card);
+  border-radius: 28px 6px 6px 28px;
+  box-shadow: var(--px-card-shadow);
+}
+html.px.plugin-docs .shot-row > .shot-text > :last-child { margin-bottom: 0; }
+html.px.plugin-docs .shot-row > .shot.shot.shot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 26px 26px 14px;
+  background: var(--px-tint);
+  border-radius: 6px 28px 28px 6px;
+}
+html.px.plugin-docs .shot-row > .shot .shot-stage { padding: 0; background: none; }
+html.px.plugin-docs .shot-row > .shot .shot-open { margin-inline: auto; }
+html.px.plugin-docs .shot-row > .shot .shot-open img { max-height: 340px; }
+/* the connector: a short line with a dot at each end, across the gap between the two cards */
+html.px.plugin-docs .shot-row > .shot::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: -26px;
+  top: 38px;
+  width: 42px;
+  height: 8px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 4px 4px, var(--cyan) 3.6px, transparent 4.2px),
+    radial-gradient(circle at calc(100% - 4px) 4px, var(--cyan) 3.6px, transparent 4.2px),
+    linear-gradient(var(--cyan), var(--cyan)) 4px 3px / calc(100% - 8px) 2px no-repeat;
+}
+
+@media (max-width: 740px) {
+  html.px.plugin-docs article .shot-row.shot-row { grid-template-columns: minmax(0, 1fr); }
+  html.px.plugin-docs .shot-row > .shot-text.shot-text { padding: 24px 22px 26px; border-radius: 28px 28px 6px 6px; }
+  html.px.plugin-docs .shot-row > .shot.shot.shot { padding: 22px 22px 12px; border-radius: 6px 6px 28px 28px; }
+  html.px.plugin-docs .shot-row > .shot::before {
+    left: 36px;
+    top: -26px;
+    width: 8px;
+    height: 42px;
+    background:
+      radial-gradient(circle at 4px 4px, var(--cyan) 3.6px, transparent 4.2px),
+      radial-gradient(circle at 4px calc(100% - 4px), var(--cyan) 3.6px, transparent 4.2px),
+      linear-gradient(var(--cyan), var(--cyan)) 3px 4px / 2px calc(100% - 8px) no-repeat;
+  }
+}
+
 /* Motion -------------------------------------------------------------------------------- */
 
 @keyframes px-reveal { from { opacity: 0; transform: translateY(20px); } }

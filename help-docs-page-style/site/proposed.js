@@ -43,6 +43,24 @@
     });
   }
 
+  // A screenshot that sits under its paragraph can use the docs' own "beside the text" layout.
+  // Shown here on one more picture: the paragraph and the screenshot that follows it.
+  if (page === 'guide') {
+    document.querySelectorAll('article figure.shot img[src*="no-workspaces"]').forEach(function (img) {
+      var figure = img.closest('figure');
+      var text = figure.previousElementSibling;
+      if (!text || text.tagName !== 'P' || figure.parentElement.classList.contains('shot-row')) return;
+      var row = document.createElement('div');
+      row.className = 'shot-row';
+      var cell = document.createElement('div');
+      cell.className = 'shot-text';
+      figure.before(row);
+      cell.appendChild(text);
+      row.appendChild(cell);
+      row.appendChild(figure);
+    });
+  }
+
   root.classList.add('px-js');
   var targets = document.querySelectorAll('.px-thread, [data-px-r]');
   if (!('IntersectionObserver' in window)) {
@@ -75,6 +93,7 @@
     pin(document.querySelector('.resource-grid'), 3, 'right:44px;top:-24px');
   } else if (page === 'guide') {
     pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
+    pin(document.querySelector('article .shot-row'), 4, 'left:50%;top:-24px;margin-left:-11px');
   } else if (page === 'faq') {
     pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
     pin(document.querySelector('article > section > details > summary'), 3, 'right:44px;top:-24px');
