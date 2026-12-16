@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help Docs FAQ Rows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/mockup.css">
+<style>
+  /* Both views are the real page in a frame: site/<page>.html is a copy of the live docs page,
+     and the Proposed view adds site/proposed.css on top of it. */
+  .review-bar { flex-wrap: wrap; }
+  .review-layout { min-height: calc(100vh - var(--bar-h, 49px)); }
+  .notes { top: var(--bar-h, 49px); max-height: calc(100vh - var(--bar-h, 49px)); }
+  .frame-box { position: relative; overflow: hidden; height: calc(100vh - var(--bar-h, 49px)); background: #e5e7eb; }
+  body[data-show='split'] .frame-box { height: calc(100vh - var(--bar-h, 49px) - 23px); }
+  html.dark .frame-box { background: #050507; }
+  .frame-box iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+  html.dark .frame-box iframe { background: #101216; }
+  body[data-w='tablet'] .frame-box iframe, body[data-w='phone'] .frame-box iframe { box-shadow: 0 8px 28px rgba(0, 0, 0, .18); }
+  @media (max-width: 1100px) { .frame-box, body[data-show='split'] .frame-box { height: 78vh; } }
+
+  .notes .note-list-plain { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; }
+  html.dark .notes .note-list-plain { background: #16161e; border-color: #27272f; }
+  .notes .note-list-plain b { display: block; margin-bottom: 4px; color: #111827; }
+  html.dark .notes .note-list-plain b { color: #f9fafb; }
+  .notes .plain { list-style: none; margin: 6px 0 0; padding: 0; }
+  .notes .plain li { position: relative; margin: 0 0 6px; padding-left: 14px; counter-increment: none; }
+  .notes .plain li::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: #9ca3af; }
+  .notes .where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: #6b7280; font-weight: 600; }
+  .notes .where button { font: inherit; padding: 3px 10px; border: 1px solid #7c3aed; border-radius: 999px; background: #fff; color: #7c3aed; cursor: pointer; }
+  .notes .where button:hover, .notes .where button[aria-current='true'] { background: #7c3aed; color: #fff; }
+  html.dark .notes .where { color: #9ca3af; }
+  html.dark .notes .where button { background: transparent; border-color: #a78bfa; color: #c4b5fd; }
+  html.dark .notes .where button:hover, html.dark .notes .where button[aria-current='true'] { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+  .notes ol > li.elsewhere > b, .notes ol > li.elsewhere > .why { opacity: .5; }
+  .notes ol > li.elsewhere::before { opacity: .45; }
+  .notes ol > li.elsewhere > .where::before { content: 'Not on this page.'; color: #b45309; }
+  html.dark .notes ol > li.elsewhere > .where::before { color: #fbbf24; }
+</style>
+</head>
+<body data-show="proposed" data-w="desktop">
+
+<div class="review-bar">
+  <a href="../">← All mock-ups</a>
+  <span class="rb-title">Help docs FAQ: cyan line and question rows</span>
+  <span class="t-meta" style="color:#9ca3af">December 16, 2026 · docs.clarastudio.ai, the FAQ page only</span>
+  <span class="rb-spacer"></span>
+  <span class="seg" role="group" aria-label="Variant"><button data-set="show:current">Current</button><button data-set="show:proposed">Proposed</button><button data-set="show:split">Side by side</button></span>
+  <span class="seg" role="group" aria-label="Width"><button data-w-set="desktop">Desktop</button><button data-w-set="tablet">Tablet</button><button data-w-set="phone">Phone</button></span>
+  <span class="seg" role="group" aria-label="Theme"><button data-set="theme:light">Light</button><button data-set="theme:dark">Dark</button></span>
+  <span class="seg" role="group" aria-label="Notes"><button data-set="notes:on">Notes on</button><button data-set="notes:off">Off</button></span>
+  <button type="button" class="seg-btn" data-replay style="font:inherit;font-size:12px;padding:5px 12px;border:1px solid #4b5563;border-radius:6px;background:transparent;color:#e5e7eb;cursor:pointer">Replay the line</button>
+</div>
+
+<div class="review-layout">
+<div class="split-wrap">
+  <div data-variant="current" class="cur"><div class="variant-tag">Current</div>
+    <div class="frame-box"><iframe data-frame="current" title="Current: the live FAQ page"></iframe></div>
+  </div>
+  <div data-variant="proposed" class="pro"><div class="variant-tag">Proposed</div>
+    <div class="frame-box"><iframe data-frame="proposed" title="Proposed: the FAQ page with a cyan line and question rows"></iframe></div>
+  </div>
+</div>
+<aside class="notes">
+  <h2>What changed and why</h2>
+  <p class="notes-sub">A change to one page of the help docs, the FAQ. The Current view is a copy of today's live FAQ page. The Proposed view is that same page with one short style sheet and one short script on top. Every other page of the site stays exactly as it is today.</p>
+  <ol>
+    <li data-n="1"><b>A cyan line runs down the left of the questions, with a ring on every group heading.</b> The line sits between the page list and the questions and passes through the six groups (Getting started, Issues and projects, and so on). Each stretch draws itself once, when its group scrolls into view, and its ring pops in. <span class="why">The marketing page uses this line to tie its sections together. On the FAQ the rings show where each group of questions starts, which today only a grey rule does.</span></li>
+    <li data-n="2"><b>Each question is a row between thin lines.</b> The question is in bold with a plus sign at the right. Clicking the row opens the answer under it and the plus turns into a cross. The first row of each group has a dark line on top. <span class="why">This is how the marketing page lists its own questions. Today every question is a tinted box with a border, which is heavy when twenty-seven of them are stacked.</span></li>
+  </ol>
+  <div class="note-list-plain"><b>What stays as it is</b>The questions and their answers, the six groups, the search box above the questions, the header, the page list on the left and every other page of the site.</div>
+  <div class="note-list-plain"><b>What it takes to build</b>A style sheet for the FAQ page (<code>site/proposed.css</code>) and a few lines of script that add the rings (<code>site/proposed.js</code>). Both apply to the FAQ page only. No page text changes.</div>
+  <div class="note-list-plain"><b>Try it</b>Click a question to open it. Side by side scrolls both views together. Replay the line draws the line again. Theme shows the dark version. Width shows a tablet and a phone. With reduced motion set on the device, the line is simply there.</div>
+</aside>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script>
+(function () {
+  const store = {
+    get(k, d) { try { return localStorage.getItem('jm-hdfaq-' + k) || d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('jm-hdfaq-' + k, v); } catch { /* private mode */ } },
+  };
+  const WIDTHS = { desktop: 1280, tablet: 820, phone: 390 };
+  const bar = document.querySelector('.review-bar');
+  const frames = Array.from(document.querySelectorAll('iframe[data-frame]'));
+  let width = WIDTHS[store.get('w', 'desktop')] ? store.get('w', 'desktop') : 'desktop';
+  let run = 0;
+
+  const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const pins = () => !document.body.classList.contains('hide-pins');
+
+  function load() {
+    frames.forEach((f) => {
+      f.dataset.scale = '';
+      f.src = 'site/faq.html?v=' + f.dataset.frame + '&theme=' + theme() + '&pins=' + (pins() ? 1 : 0) + '&r=' + run;
+    });
+  }
+  function send(frame) {
+    if (!frame.contentWindow) return;
+    frame.contentWindow.postMessage({ jm: true, type: 'state', theme: theme(), pins: pins(), scale: Number(frame.dataset.scale) || 1 }, '*');
+  }
+  function layout() {
+    document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+    document.body.dataset.w = width;
+    document.querySelectorAll('[data-w-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wSet === width)));
+    frames.forEach((f) => {
+      const box = f.parentElement;
+      const avail = box.clientWidth;
+      if (!avail) return;
+      const logical = width === 'desktop' ? Math.max(avail, WIDTHS.desktop) : WIDTHS[width];
+      const scale = Math.min(1, avail / logical);
+      const pad = width === 'desktop' ? 0 : 20;
+      f.style.width = logical + 'px';
+      f.style.height = Math.ceil((box.clientHeight - pad * 2) / scale) + 'px';
+      f.style.transform = 'scale(' + scale + ')';
+      f.style.left = Math.max(0, (avail - logical * scale) / 2) + 'px';
+      f.style.top = pad + 'px';
+      if (f.dataset.scale !== String(scale)) { f.dataset.scale = String(scale); send(f); }
+    });
+  }
+  function sync() { layout(); frames.forEach(send); }
+
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-w-set]');
+    if (w) { width = w.dataset.wSet; store.set('w', width); layout(); return; }
+    if (e.target.closest('[data-replay]')) {
+      // The line only exists in the Proposed view.
+      if (document.body.dataset.show === 'current') document.querySelector('[data-set="show:proposed"]').click();
+      run += 1; load();
+    }
+  });
+
+  window.addEventListener('message', (e) => {
+    const m = e.data;
+    if (!m || !m.jm) return;
+    const from = frames.find((f) => f.contentWindow === e.source);
+    if (!from) return;
+    if (m.type === 'ready') { from.dataset.scale = ''; layout(); send(from); }
+    else if (m.type === 'scroll') {
+      if (document.body.dataset.show !== 'split') return;
+      frames.forEach((f) => { if (f !== from && f.contentWindow) f.contentWindow.postMessage({ jm: true, type: 'scrollTo', y: m.y }, '*'); });
+    } else if (m.type === 'theme') { const b = document.querySelector('.review-bar [data-set="theme:' + m.value + '"]'); if (b) b.click(); }
+    else if (m.type === 'key') document.dispatchEvent(new KeyboardEvent('keydown', { key: m.key, bubbles: true }));
+  });
+
+  // mockup.js owns Variant, Theme and Notes; follow whatever it sets.
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-show'] });
+  document.querySelectorAll('.review-layout').forEach((el) => new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class'] }));
+  window.addEventListener('resize', layout);
+
+  function start() { layout(); load(); requestAnimationFrame(layout); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* THE PROPOSAL, part 1 of 2: styles. Loaded on top of the live docs style sheet; every rule is
+   inactive unless <html> carries the class "px" (the Proposed view), and every rule is scoped
+   to the FAQ page (docs-doc-id-faq). No other page of the site changes.
+   The values for the line, the ring and the rows are the ones measured on clarastudio.ai. */
+
+html.px {
+  --px-ease: cubic-bezier(.2, .7, .2, 1);
+  --px-thread: 30px; /* distance from the article's left edge to the line */
+  --px-row-rule: var(--ink);
+}
+
+/* 1. A cyan line down the left of the questions, with a ring on every group heading ------- */
+
+html.px.docs-doc-id-faq .px-thread { position: relative; }
+html.px.docs-doc-id-faq .px-thread::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--px-thread) * -1);
+  top: var(--px-line-top, 0px);
+  bottom: var(--px-line-bottom, 0px);
+  width: 2px;
+  background: var(--cyan);
+  transform-origin: top;
+}
+html.px.docs-doc-id-faq .px-has-node { position: relative; }
+html.px.docs-doc-id-faq .px-node {
+  position: absolute;
+  left: calc(var(--px-thread) * -1 - 6px);
+  top: calc(.59em - 7px);
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--cyan);
+  background: var(--paper);
+}
+html.px.docs-doc-id-faq article > section.px-thread { --px-line-top: -64px; }
+html.px.docs-doc-id-faq article > section.px-thread.px-first { --px-line-top: 19px; }
+html.px.docs-doc-id-faq article > section.px-thread.px-last { --px-line-bottom: 6px; }
+
+/* each stretch of the line draws itself once, when its group scrolls into view */
+html.px.px-js.docs-doc-id-faq .px-thread:not(.in)::before { transform: scaleY(0); }
+html.px.px-js.docs-doc-id-faq .px-thread:not(.in) .px-node { transform: scale(0); }
+html.px.docs-doc-id-faq .px-thread.in::before { animation: px-draw .9s var(--px-ease) backwards; }
+html.px.docs-doc-id-faq .px-thread.in .px-node { animation: px-nodepop .35s var(--px-ease) .15s backwards; }
+
+/* Where the page list narrows (940px) the line moves closer; on a phone (740px) it hugs the edge. */
+@media (max-width: 940px) {
+  html.px { --px-thread: 14px; }
+  html.px.docs-doc-id-faq .px-node { left: calc(var(--px-thread) * -1 - 4px); top: calc(.59em - 5px); width: 10px; height: 10px; }
+}
+@media (max-width: 740px) {
+  html.px { --px-thread: 9px; }
+  html.px.docs-doc-id-faq .px-node { left: calc(var(--px-thread) * -1 - 3px); top: calc(.59em - 4px); width: 8px; height: 8px; }
+  html.px.docs-doc-id-faq article > section.px-thread { --px-line-top: -46px; }
+  html.px.docs-doc-id-faq article > section.px-thread.px-first { --px-line-top: 14px; }
+}
+
+/* 2. Each question is a row between thin lines -------------------------------------------- */
+
+html.px.docs-doc-id-faq article section > details.alert.alert {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+html.px.docs-doc-id-faq article section > h2 + details.alert.alert { border-top-color: var(--px-row-rule); }
+html.px.docs-doc-id-faq article section > details.alert.alert:has(+ :not(details)) { border-bottom: 1px solid var(--line); }
+html.px.docs-doc-id-faq article section > h2 { margin-bottom: 18px; }
+html.px.docs-doc-id-faq article section > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 19px 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+html.px.docs-doc-id-faq article section > details > summary:hover { color: var(--teal); }
+html.px.docs-doc-id-faq article section > details > summary::before { content: none; }
+/* a plus sign that turns into a cross when the question is open */
+html.px.docs-doc-id-faq article section > details > summary::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  background:
+    linear-gradient(var(--teal), var(--teal)) center / 16px 2px no-repeat,
+    linear-gradient(var(--teal), var(--teal)) center / 2px 16px no-repeat;
+  transition: transform .2s var(--px-ease);
+}
+html.px.docs-doc-id-faq article section > details[data-collapsed='false'] > summary::after { transform: rotate(45deg); }
+html.px.docs-doc-id-faq article section > details .collapsibleContent_i85q {
+  margin-top: 0;
+  padding: 0 48px 24px 0;
+  border-top: 0;
+  max-width: 68ch;
+  color: var(--muted);
+}
+@media (max-width: 740px) {
+  html.px.docs-doc-id-faq article section > details > summary { font-size: 1rem; padding: 16px 0; }
+  html.px.docs-doc-id-faq article section > details .collapsibleContent_i85q { padding-right: 0; }
+}
+
+@keyframes px-draw { from { transform: scaleY(0); } }
+@keyframes px-nodepop { from { transform: scale(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.px.docs-doc-id-faq *,
+  html.px.docs-doc-id-faq *::before,
+  html.px.docs-doc-id-faq *::after { animation: none !important; transition: none !important; }
+  html.px.px-js.docs-doc-id-faq .px-thread:not(.in)::before,
+  html.px.px-js.docs-doc-id-faq .px-thread:not(.in) .px-node { transform: none; }
+}
