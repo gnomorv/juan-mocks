@@ -6,6 +6,6 @@
 
 **Publishing.** GitHub repository `gnomorv/juan-mocks`, GitHub Pages from `main`, root, live since 2026-11-10 at https://gnomorv.github.io/juan-mocks/. The site is public: keep all data synthetic. Pushing to `main` republishes it in about a minute.
 
-**Sources.** Converted from `docs-nav-mockup/`, the `gnomorv/clara-documents-mockups` repo, `notes/clara-studio-misc/` and `api-reference-scalar/docs/`. The originals are unchanged.
+**Sources.** Converted from `docs-nav-mockup/`, the `gnomorv/clara-documents-mockups` repo, `notes/design/` (was `notes/clara-studio-misc/`) and `api-reference-scalar/docs/`. The originals are unchanged.
 
 **Adding a mock-up.** See `PAGE-FORMAT.md`.
