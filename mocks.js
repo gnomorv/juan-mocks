@@ -124,7 +124,7 @@ window.MOCKS = [
     area: 'help-docs-site',
     status: 'Shipped',
     history: [
-      {date: '2026-12-14', event: 'Shipped', who: 'Juan', note: 'The tabs option went live in the Claude connector guide (clara-studio-docs PRs #37 and #38).'}
+      {date: '2026-12-14', event: 'Shipped', note: 'The tabs option went live in the Claude connector guide (clara-studio-docs PRs #37 and #38).'}
     ]
   },
   {

@@ -51,7 +51,8 @@
       t.href = U.ticketUrl(m.ticket);
       s.appendChild(t);
     }
-    var last = m.history[m.history.length - 1];
+    var decisions = m.history.filter(function (h) { return h.event !== 'Archived'; });
+    var last = decisions[decisions.length - 1] || m.history[m.history.length - 1];
     s.appendChild(el('span', null, ' · ' + (last ? U.longDate(last.date) + ': ' + last.note : 'No decision recorded')));
     c.appendChild(s);
     return c;
