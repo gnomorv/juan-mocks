@@ -1,124 +1,45 @@
-// THE PROPOSAL, part 2 of 2: the script. It marks the sections the line runs through, puts a
-// ring on their headings, and switches the motion on when a block scrolls into view.
-// Nothing here runs unless <html> carries the class "px" (the Proposed view).
+// Mock-up only. Two jobs:
+// 1. Stand in for the Screenshot component: tell each picture its real width in the app and
+//    whether it is a whole screen, a whole phone screen or a part of a screen. On the real site
+//    the component reads this from the file (captures are saved at twice their real size).
+// 2. Place the numbered pins that match the notes beside the page.
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('px')) return;
-  var page = root.dataset.page;
+  // file name: [real width in pixels, kind]
+  var REAL = {
+    'dashboard-main-screen': [1440, 'screen'], 'dashboard-answer-dialog': [1440, 'screen'],
+    'dashboard-phone': [390, 'phone'],
+    'dashboard-no-workspaces': [468, 'part'], 'dashboard-greeting': [592, 'part'],
+    'dashboard-waiting-on-you': [534, 'part'], 'dashboard-needs-you': [534, 'part'],
+    'dashboard-activity-filter': [585, 'part'],
+    '01-connectors-add-custom': [962, 'part'], '02-add-custom-connector-dialog': [962, 'part'],
+    '03-connect': [962, 'part'], '04-clara-sign-in': [496, 'part'],
+    '04b-clara-studio-sign-in': [440, 'part'], '05-google-account-chooser': [1140, 'part'],
+    '06-oauth-consent': [502, 'part'], '07-connected-back-to-app': [1140, 'part'],
+    '08-tool-permissions': [997, 'part'], '09-connectors-list-connected': [997, 'part'],
+  };
+  var figures = Array.prototype.slice.call(document.querySelectorAll('article figure.shot'));
+  figures.forEach(function (f) {
+    var img = f.querySelector('.shot-open img');
+    var name = img ? img.getAttribute('src').split('/').pop().replace(/\.[a-z]+$/, '') : '';
+    var real = REAL[name];
+    if (!real) return;
+    f.style.setProperty('--px-real', String(real[0]));
+    f.classList.add('px-' + real[1]);
+  });
 
-  function thread(section, heading) {
-    if (!section || !heading) return;
-    section.classList.add('px-thread');
-    heading.classList.add('px-has-node');
-    var node = document.createElement('span');
-    node.className = 'px-node';
-    node.setAttribute('aria-hidden', 'true');
-    heading.prepend(node);
+  function pin(figure, n) {
+    if (!figure) return;
+    if (getComputedStyle(figure).position === 'static') figure.style.position = 'relative';
+    var el = document.createElement('span');
+    el.className = 'jm-pin';
+    el.textContent = String(n);
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'left:28px;top:-14px';
+    figure.appendChild(el);
   }
-
-  function reveal(el, i) {
-    if (!el) return;
-    el.setAttribute('data-px-r', '');
-    el.style.setProperty('--px-i', String(i || 0));
-  }
-
-  if (page === 'home') {
-    thread(document.getElementById('get-started'), document.getElementById('intro-title'));
-    thread(document.getElementById('guides'), document.getElementById('guides-title'));
-    thread(document.querySelector('#tutorials > .wrap'), document.getElementById('tutorial-title'));
-
-    document.querySelectorAll('main .section-heading').forEach(function (el) { reveal(el, 0); });
-    document.querySelectorAll('.intro-what, .intro-access').forEach(function (el, i) { reveal(el, i + 1); });
-    document.querySelectorAll('.feature-card').forEach(function (el, i) { reveal(el, i); });
-    document.querySelectorAll('.cards > .card').forEach(function (el, i) { reveal(el, i); });
-    document.querySelectorAll('.resource-grid > .resource').forEach(function (el, i) { reveal(el, i); });
-  } else {
-    var sections = Array.prototype.slice.call(document.querySelectorAll('article > section')).filter(function (s) {
-      return s.querySelector(':scope > h2');
-    });
-    sections.forEach(function (s, i) {
-      thread(s, s.querySelector(':scope > h2'));
-      if (i === 0) s.classList.add('px-first');
-      if (i === sections.length - 1) s.classList.add('px-last');
-    });
-  }
-
-  // A screenshot that sits under its paragraph can use the docs' own "beside the text" layout.
-  // Shown here on one more picture: the paragraph and the screenshot that follows it.
-  if (page === 'guide') {
-    document.querySelectorAll('article figure.shot img[src*="no-workspaces"]').forEach(function (img) {
-      var figure = img.closest('figure');
-      var text = figure.previousElementSibling;
-      if (!text || text.tagName !== 'P' || figure.parentElement.classList.contains('shot-row')) return;
-      var row = document.createElement('div');
-      row.className = 'shot-row';
-      var cell = document.createElement('div');
-      cell.className = 'shot-text';
-      figure.before(row);
-      cell.appendChild(text);
-      row.appendChild(cell);
-      row.appendChild(figure);
-    });
-  }
-
-  // On the connector page every narrow screenshot (a window, a dialog) joins the text of its
-  // step: the paragraphs or list just before it. Full-width screenshots stay as they are.
-  if (page === 'mcp') {
-    document.querySelectorAll('article figure.shot:not(.shot-full)').forEach(function (figure) {
-      if (figure.parentElement.classList.contains('shot-row')) return;
-      var parts = [];
-      var prev = figure.previousElementSibling;
-      while (prev && /^(P|UL|OL)$/.test(prev.tagName)) { parts.unshift(prev); prev = prev.previousElementSibling; }
-      if (!parts.length) return;
-      var row = document.createElement('div');
-      row.className = 'shot-row';
-      var cell = document.createElement('div');
-      cell.className = 'shot-text';
-      figure.before(row);
-      parts.forEach(function (el) { cell.appendChild(el); });
-      row.appendChild(cell);
-      row.appendChild(figure);
-    });
-  }
-
-  root.classList.add('px-js');
-  var targets = document.querySelectorAll('.px-thread, [data-px-r]');
-  if (!('IntersectionObserver' in window)) {
-    targets.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in');
-        seen.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
-    targets.forEach(function (el) { seen.observe(el); });
-  }
-
-  // Mock-up only: the numbered pins that match the notes beside the page.
-  function pin(anchor, n, css) {
-    if (!anchor) return;
-    if (getComputedStyle(anchor).position === 'static') anchor.style.position = 'relative';
-    var p = document.createElement('span');
-    p.className = 'jm-pin';
-    p.textContent = String(n);
-    p.setAttribute('aria-hidden', 'true');
-    p.style.cssText = css;
-    anchor.appendChild(p);
-  }
-  if (page === 'home') {
-    pin(document.getElementById('intro-title'), 1, 'left:0;top:-26px');
-    pin(document.querySelector('.feature-pair'), 2, 'left:50%;top:-24px;margin-left:-11px');
-    pin(document.querySelector('.resource-grid'), 3, 'right:44px;top:-24px');
-  } else if (page === 'guide') {
-    pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
-    pin(document.querySelector('article .shot-row'), 4, 'left:50%;top:-24px;margin-left:-11px');
-  } else if (page === 'mcp') {
-    pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
-    pin(document.querySelector('article .shot-row'), 4, 'left:50%;top:-24px;margin-left:-11px');
-  } else if (page === 'faq') {
-    pin(document.querySelector('article > section > h2'), 1, 'left:0;top:-26px');
-    pin(document.querySelector('article > section > details > summary'), 3, 'right:44px;top:-24px');
-  }
+  pin(figures[0], 1);
+  // the first picture that sits beside its text: the phone on the guide, the sign-in window on the connector page
+  pin(document.querySelector('article .shot-row > figure.shot'), 2);
 })();

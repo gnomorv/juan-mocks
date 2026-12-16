@@ -9,6 +9,8 @@
   var state = {
     theme: q.get('theme') === 'dark' ? 'dark' : 'light',
     pins: q.get('pins') !== '0',
+    white: q.get('frame') === 'white',
+    size: q.get('size') || 'rule75',
     choice: 'system',
   };
   if (q.get('v') === 'proposed') root.classList.add('px');
@@ -17,6 +19,9 @@
     root.setAttribute('data-theme', state.theme);
     root.setAttribute('data-theme-choice', state.choice);
     root.classList.toggle('hide-pins', !state.pins);
+    root.classList.toggle('px-white', state.white);
+    root.classList.toggle('px-size', state.size !== 'today');
+    root.classList.toggle('px-close55', state.size === 'rule55');
     document.querySelectorAll('.foot-theme [data-choice]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.choice === state.choice));
     });
@@ -34,8 +39,19 @@
     if (m.type === 'state') {
       state.theme = m.theme;
       state.pins = m.pins;
+      state.white = m.frame === 'white';
+      state.size = m.size || 'rule75';
       if (m.scale) root.style.setProperty('--jm-pin-scale', String(Math.min(2.4, 1 / m.scale)));
       apply();
+    } else if (m.type === 'showPart') {
+      // Bring the nearest close-up fully into view, unless one already is.
+      var parts = Array.prototype.filter.call(document.querySelectorAll('article figure.shot.px-part'), function (f) { return f.offsetParent !== null; });
+      var mid = innerHeight / 2;
+      var seen = parts.some(function (f) { var r = f.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; });
+      if (!seen && parts.length) {
+        parts.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return Math.abs((ra.top + ra.bottom) / 2 - mid) - Math.abs((rb.top + rb.bottom) / 2 - mid); });
+        parts[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
     } else if (m.type === 'goPin') {
       // Open at the numbered change. Pictures above it load late and push it down, so aim again.
       var want = String(m.n);

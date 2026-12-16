@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Help Docs Page Style</title>
+<title>Help Docs Screenshot Frame and Sizes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/mockup.css">
 <style>
   /* Both views are the real page in a frame: site/<page>.html is a copy of the live docs page,
-     and the Proposed view adds site/proposed.css and site/proposed.js on top of it. */
+     and the Proposed view adds site/proposed.css on top of it. */
   .review-bar { flex-wrap: wrap; }
-  .review-bar .seg button[data-replay] { border: 0; }
   .review-layout { min-height: calc(100vh - var(--bar-h, 49px)); }
   .notes { top: var(--bar-h, 49px); max-height: calc(100vh - var(--bar-h, 49px)); }
   .frame-box { position: relative; overflow: hidden; height: calc(100vh - var(--bar-h, 49px)); background: #e5e7eb; }
@@ -45,15 +44,16 @@
 
 <div class="review-bar">
   <a href="../">← All mock-ups</a>
-  <span class="rb-title">Help docs page style</span>
-  <span class="t-meta" style="color:#9ca3af">December 15, 2026 · docs.clarastudio.ai home, two guides and FAQ</span>
+  <span class="rb-title">Help docs screenshot frame and sizes</span>
+  <span class="t-meta" style="color:#9ca3af">December 16, 2026 · docs.clarastudio.ai, every page with screenshots</span>
   <span class="rb-spacer"></span>
-  <span class="seg" role="group" aria-label="Page"><button data-page-set="home">Home</button><button data-page-set="guide">Guide</button><button data-page-set="faq">FAQ</button><button data-page-set="mcp">MCP connector</button></span>
+  <span class="seg" role="group" aria-label="Page"><button data-page-set="guide">Dashboard guide</button><button data-page-set="mcp">MCP connector</button></span>
   <span class="seg" role="group" aria-label="Variant"><button data-set="show:current">Current</button><button data-set="show:proposed">Proposed</button><button data-set="show:split">Side by side</button></span>
+  <span class="seg" role="group" aria-label="Frame"><button data-frame-set="cyan">Light cyan</button><button data-frame-set="white">White card</button></span>
+  <span class="seg" role="group" aria-label="Sizes"><button data-size-set="today">Sizes as today</button><button data-size-set="rule75">Close-ups at 75%</button><button data-size-set="rule55">Close-ups at 55%</button></span>
   <span class="seg" role="group" aria-label="Width"><button data-w-set="desktop">Desktop</button><button data-w-set="tablet">Tablet</button><button data-w-set="phone">Phone</button></span>
   <span class="seg" role="group" aria-label="Theme"><button data-set="theme:light">Light</button><button data-set="theme:dark">Dark</button></span>
   <span class="seg" role="group" aria-label="Notes"><button data-set="notes:on">Notes on</button><button data-set="notes:off">Off</button></span>
-  <span class="seg" role="group" aria-label="Motion"><button data-replay>Replay motion</button></span>
 </div>
 
 <div class="review-layout">
@@ -62,28 +62,39 @@
     <div class="frame-box"><iframe data-frame="current" title="Current: the live help docs page"></iframe></div>
   </div>
   <div data-variant="proposed" class="pro"><div class="variant-tag">Proposed</div>
-    <div class="frame-box"><iframe data-frame="proposed" title="Proposed: the same page with the thread line, the motion, the ruled rows and the paired screenshot cards"></iframe></div>
+    <div class="frame-box"><iframe data-frame="proposed" title="Proposed: the same page with every screenshot on a light cyan frame and sized by one rule"></iframe></div>
   </div>
 </div>
 <aside class="notes">
   <h2>What changed and why</h2>
-  <p class="notes-sub">Four ideas from the clarastudio.ai page, tried on the help docs: a thread line, blocks that appear as you scroll, lists as ruled rows, and screenshots as a joined pair of cards. The Current view is a copy of today's live page (the connector page's pictures are cropped and have account details removed). The Proposed view is that same page with one extra style sheet and a short script on top. Colours, type, cards, pictures and text stay as they are.</p>
+  <p class="notes-sub">Three changes to the help docs, all about screenshots: the frame behind them, how big each one is shown, and the enlarged view. The Current view is a copy of today's live page (the connector page's pictures are cropped and have account details removed). The Proposed view is that same page with one short style sheet on top. The rest of the site stays exactly as it is today.</p>
   <ol>
-    <li data-n="1"><b>A thread line links the sections, with a ring on every section heading.</b> On the home page it runs down the left margin from "Get started" to the tutorials. On a guide and on the FAQ it runs between the page list and the article. Each stretch draws itself once, when its section scrolls into view, and its ring pops in. <span class="why">The marketing page uses this line to tie its sections together. On a long guide the rings also show where each section starts. Today only grey rules separate the sections.</span><span class="where" data-pages="home guide faq mcp">See it on: <button type="button" data-go="home">Home</button> <button type="button" data-go="guide">Guide</button> <button type="button" data-go="faq">FAQ</button> <button type="button" data-go="mcp">MCP connector</button></span></li>
-    <li data-n="2"><b>Blocks appear as you scroll.</b> Headings, the two intro columns, the guide cards and the tutorial rows fade in and rise 20px in half a second, one after another. Each block does it once. <span class="why">Today the docs have no motion at all, so the page feels flatter than the marketing page a reader just came from. It is left off guides and the FAQ on purpose: text there must already be in place when a link jumps to a section.</span><span class="where" data-pages="home">See it on: <button type="button" data-go="home">Home</button></span></li>
-    <li data-n="3"><b>Lists become ruled rows.</b> On the home page the three tutorials are full-width rows: icon, bold title, grey explanation and an arrow, with a dark rule on top. On the FAQ each question is a row between thin lines with a plus sign that turns into a cross, and the answer opens under it. <span class="why">This is how the marketing page lists its five problems and its own questions. Today the tutorials are three small columns, and every FAQ question is a tinted box with a border, which is heavy when thirty of them are stacked.</span><span class="where" data-pages="home faq">See it on: <button type="button" data-go="home">Home</button> <button type="button" data-go="faq">FAQ</button></span></li>
-    <li data-n="4"><b>A screenshot beside its text becomes a joined pair of cards.</b> The text sits in a white card and the picture in a tinted card next to it, with a short line and two dots tying them together, as in the marketing page's paired cards. On a phone the two stack and the line turns vertical. The Clara MCP connector page uses it for every step: each narrow screenshot (a window or a dialog) joins the text of its step, in the setup list and in the sign-in steps. The Dashboard guide shows it on two pictures only. <span class="why">The pair makes clear which sentence a picture belongs to. It suits step-by-step pages best, where every step is a short instruction and one picture. Two costs: a paired picture is smaller than today (about two thirds of the width, so the reader clicks to enlarge more often), and one sentence beside a tall picture leaves the text card half empty. Full-width screenshots stay as they are, since they need the whole width.</span><span class="where" data-pages="mcp guide">See it on: <button type="button" data-go="mcp">MCP connector</button> <button type="button" data-go="guide">Guide</button></span></li>
+    <li data-n="1"><b>Every screenshot sits on a light cyan frame with rounded corners.</b> The frame replaces the lavender one on all screenshots: full-width ones, the smaller ones under a paragraph, and the ones that sit beside their text. The cyan is a lighter shade of the one on the marketing page, about as light as today's lavender. In the dark theme the frame is a dark blue-green. <span class="why">Lavender is a colour the rest of the site does not use. Cyan is already the site's accent (links, the mark on the current menu item), so the frame now belongs to the same family, and the lighter shade keeps it quiet behind the picture.</span><span class="where" data-pages="guide mcp">See it on: <button type="button" data-go="guide">Dashboard guide</button> <button type="button" data-go="mcp">MCP connector</button></span></li>
+    <li data-n="2"><b>Every screenshot is sized by one rule, so the app looks the same size in all of them.</b> Today each guide picks a box for each picture, and the result is uneven: on the Dashboard guide the full page is shown at 55% of its real size, the phone at 85%, and the section crops anywhere from 39% to 120%. That is why the letters in the phone picture look bigger than in the full page above it. With the rule, a whole screen fills the column, a phone screen is shown at that same scale, and every part of a screen (a section, a window, a dialog) is shown at one close-up scale, 75%. <span class="why">The size now comes from the capture itself and not from a choice made per picture, so two pictures of the same screen always agree. Close-ups stay a little larger than whole screens because their job is to be read; whole screens are an overview, and Click to enlarge opens them at full size.</span><span class="where" data-pages="guide mcp">See it on: <button type="button" data-go="guide">Dashboard guide</button> <button type="button" data-go="mcp">MCP connector</button></span></li>
+    <li data-n="3"><b>The enlarged view fits the window.</b> Today "Click to enlarge" opens a window that is always 520 pixels wide, and shows the picture file at its own pixel size, which is twice the real size of the screen. A full page is 2880 pixels wide inside that 520-pixel window, so the picture is cut off and you have to scroll inside the window, sideways and down. This happens on the live site with every screenshot. In the Proposed view the enlarged picture is shown at its real size, or smaller when the window is smaller, with nothing to scroll. <span class="why">The enlarged view is there to read the screen as it really looks. Twice the real size is bigger than anyone needs and never fits. Click any screenshot in each view to compare.</span></li>
   </ol>
-  <div class="note-list-plain"><b>Motion is optional for the reader</b>A visitor whose computer asks for reduced motion gets no animation: the line, the rings and every block are simply there. If the script does not load, nothing is hidden either.</div>
-  <div class="note-list-plain"><b>What it takes to build</b>The whole proposal is the two files this page loads on top of the live pages: <code>site/proposed.css</code> and <code>site/proposed.js</code>. No page text changes.</div>
-  <div class="note-list-plain"><b>Left out of this mock-up</b>
+  <div class="note-list-plain"><b>Sizes on the Dashboard guide</b>
     <ul class="plain">
-      <li>Numbered steps for tutorials and setup guides.</li>
-      <li>Small uppercase labels and two-tone headings.</li>
-      <li>Looping animations and the marketing page's fixed dark bands: they distract on pages people read, and the docs already have a dark theme.</li>
+      <li>Full page: 55% today, 55% with the rule.</li>
+      <li>Phone: 85% today, 55% with the rule.</li>
+      <li>Answer dialog (a whole screen): 39% today, 55% with the rule.</li>
+      <li>Section crops: 95% to 120% today, 75% with the rule.</li>
+    </ul>
+    The two rule options in the Sizes switch differ only in the close-ups (the section crops): 75% or 55%. The full page and the phone are 55% in both, so they do not move when you switch.
+  </div>
+  <div class="note-list-plain"><b>The other option: a white card</b>The Frame switch in the bar changes the Proposed view between the light cyan frame and a white card with a soft shadow, so the two can be compared on the same page. The white card is the one the marketing page uses for its content.</div>
+  <div class="note-list-plain"><b>What stays as it is</b>The layout of the pages, the header, the text, the place of every picture, and "Click to enlarge" all stay as in production today.</div>
+  <div class="note-list-plain"><b>What it takes to build</b>The frame is a few lines of style: its colour and corner size, once for light and once for dark. The sizing rule goes into the screenshot component: it reads how wide each picture file is and sets the width from that, so guides no longer choose a box by hand. No page text changes. Both parts are in <code>site/proposed.css</code>.</div>
+  <div class="note-list-plain"><b>Tried and set aside</b>
+    <ul class="plain">
+      <li>The full-strength cyan of the marketing page as the frame.</li>
+      <li>A thread line down the page with a ring on each section heading.</li>
+      <li>Blocks that fade in as you scroll.</li>
+      <li>Lists as ruled rows, on the home page and the FAQ.</li>
+      <li>A screenshot and its text as a joined pair of cards.</li>
     </ul>
   </div>
-  <div class="note-list-plain"><b>Try it</b>Each note has a "See it on" button that opens the right page at that change; a note that is greyed out is not on the page you are looking at (the home page has no screenshots, so note 4 lives on the MCP connector page and the Guide page). Page switches between the home page, the Dashboard guide, the FAQ and the Clara MCP connector page. Scroll inside the page to see the line draw; Replay motion starts it again. Side by side scrolls both views together. Width shows a tablet and a phone. Links to the three pages work inside the frame; other links open the live site.</div>
+  <div class="note-list-plain"><b>Try it</b>Sizes switches the Proposed view between today's sizes, the rule with close-ups at 75%, and the rule with close-ups at 55% like the whole screens. Choosing one scrolls to a close-up, since only close-ups change between the two. Frame switches the Proposed view between light cyan and the white card. Page switches between the Dashboard guide and the Clara MCP connector page. Side by side scrolls both views together. Theme shows the dark version. Width shows a tablet and a phone.</div>
 </aside>
 </div>
 
@@ -94,22 +105,25 @@
     get(k, d) { try { return localStorage.getItem('jm-hdps-' + k) || d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('jm-hdps-' + k, v); } catch { /* private mode */ } },
   };
-  const PAGES = ['home', 'guide', 'faq', 'mcp'];
+  const PAGES = ['guide', 'mcp'];
   const WIDTHS = { desktop: 1280, tablet: 820, phone: 390 };
   const bar = document.querySelector('.review-bar');
   const frames = Array.from(document.querySelectorAll('iframe[data-frame]'));
   // A link can open a given page and note: index.html?page=mcp&note=4
   const asked = new URLSearchParams(location.search);
   if (PAGES.includes(asked.get('page'))) store.set('page', asked.get('page'));
-  let page = PAGES.includes(store.get('page', 'home')) ? store.get('page', 'home') : 'home';
+  let page = PAGES.includes(store.get('page', 'guide')) ? store.get('page', 'guide') : 'guide';
   let width = WIDTHS[store.get('w', 'desktop')] ? store.get('w', 'desktop') : 'desktop';
+  let picFrame = store.get('frame', 'cyan') === 'white' ? 'white' : 'cyan';
+  const SIZES = ['today', 'rule75', 'rule55'];
+  let sizing = SIZES.includes(store.get('size', 'rule75')) ? store.get('size', 'rule75') : 'rule75';
   let run = 0;
 
   const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   const pins = () => !document.body.classList.contains('hide-pins');
 
   function src(frame, hash) {
-    return 'site/' + page + '.html?v=' + frame.dataset.frame + '&theme=' + theme() + '&pins=' + (pins() ? 1 : 0) + '&r=' + run + (hash || '');
+    return 'site/' + page + '.html?v=' + frame.dataset.frame + '&theme=' + theme() + '&pins=' + (pins() ? 1 : 0) + '&frame=' + picFrame + '&size=' + sizing + '&r=' + run + (hash || '');
   }
   let goPin = Number(asked.get('note')) || 0;
   function markNotes() {
@@ -125,11 +139,13 @@
   }
   function send(frame) {
     if (!frame.contentWindow) return;
-    frame.contentWindow.postMessage({ jm: true, type: 'state', theme: theme(), pins: pins(), scale: Number(frame.dataset.scale) || 1 }, '*');
+    frame.contentWindow.postMessage({ jm: true, type: 'state', theme: theme(), pins: pins(), frame: picFrame, size: sizing, scale: Number(frame.dataset.scale) || 1 }, '*');
   }
   function layout() {
     document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px');
     document.body.dataset.w = width;
+    document.querySelectorAll('[data-size-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sizeSet === sizing)));
+    document.querySelectorAll('[data-frame-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.frameSet === picFrame)));
     document.querySelectorAll('[data-w-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wSet === width)));
     frames.forEach((f) => {
       const box = f.parentElement;
@@ -153,7 +169,21 @@
     if (p) { page = p.dataset.pageSet; store.set('page', page); load(); return; }
     const w = e.target.closest('[data-w-set]');
     if (w) { width = w.dataset.wSet; store.set('w', width); layout(); return; }
-    if (e.target.closest('[data-replay]')) { run += 1; load(); return; }
+    const sz = e.target.closest('[data-size-set]');
+    if (sz) {
+      sizing = sz.dataset.sizeSet; store.set('size', sizing);
+      if (document.body.dataset.show === 'current') document.querySelector('[data-set="show:proposed"]').click();
+      sync();
+      // The two rule options differ only in the close-ups, so bring one into view.
+      if (sizing !== 'today') frames.forEach((f) => { if (f.dataset.frame === 'proposed' && f.contentWindow) f.contentWindow.postMessage({ jm: true, type: 'showPart' }, '*'); });
+      return;
+    }
+    const fr = e.target.closest('[data-frame-set]');
+    if (fr) {
+      picFrame = fr.dataset.frameSet; store.set('frame', picFrame);
+      if (document.body.dataset.show === 'current') document.querySelector('[data-set="show:proposed"]').click();
+      sync(); return;
+    }
     const go = e.target.closest('[data-go]');
     if (go) {
       // Pins exist only in the Proposed view: leave Current, then open the page at that note's pin.
