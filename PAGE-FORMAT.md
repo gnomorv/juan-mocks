@@ -4,7 +4,7 @@ Every mock-up page follows the review format used in `razorvision/cs-mocks` (Luc
 
 ## Folder and files
 
-- One folder per mock-up at the root, named in kebab case (`documents-navigation/`).
+- One folder per mock-up at the root, named `<area>-<topic>` in kebab case (`documents-navigation/`). Archived mock-ups live one level down, in `archive/<slug>/`, and link `../../assets/` and `../../`.
 - The page is that folder's `index.html`. It links `../assets/mockup.css` and `../assets/mockup.js`. Page-specific CSS goes in a `<style>` block in the page; a large mock-up may add its own files inside its folder.
 - All data is synthetic. No real clients, people, emails, IDs or repositories.
 - Text is in English.
@@ -62,4 +62,4 @@ Every mock-up page follows the review format used in `razorvision/cs-mocks` (Luc
 
 ## Adding a mock-up
 
-Create the folder with its `index.html`, add a card to the root `index.html` (newest first), and add a row to the table in `README.md`.
+Create the folder with its `index.html` and add one entry to `mocks.js`. The home page and the decision log are drawn from that file; nothing else is edited by hand. Statuses, decisions and archiving are described in `README.md`.

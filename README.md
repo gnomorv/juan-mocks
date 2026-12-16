@@ -1,31 +1,70 @@
 # Clara Studio mock-ups
 
-Juan Arce's collection of front-end mock-ups for Clara Studio, served with GitHub Pages. These are working proposals, not a team convention or decided standards.
+Juan Arce's collection of front-end mock-ups and process pages for Clara Studio, served with GitHub Pages. These are working proposals, not a team convention or decided standards. All data is synthetic.
 
-**Live:** https://gnomorv.github.io/juan-mocks/
+**Live:** https://gnomorv.github.io/juan-mocks/ · **Decisions:** https://gnomorv.github.io/juan-mocks/log.html
 
-| Mock-up | Path | Notes |
-|---|---|---|
-| Help docs FAQ: cyan line and question rows | [/help-docs-faq-rows/](https://gnomorv.github.io/juan-mocks/help-docs-faq-rows/) | FAQ page of docs.clarastudio.ai, current vs proposed: a cyan line down the left of the questions with a ring on each group heading, and each question as a row between thin lines; FAQ page only, nothing else changed; the page copy is in `site/` and uses the live style sheet kept in `help-docs-page-style/site/`; own Width control |
-| Help docs screenshots: frame colour and one sizing rule | [/help-docs-page-style/](https://gnomorv.github.io/juan-mocks/help-docs-page-style/) | Dashboard guide and Clara MCP connector page of docs.clarastudio.ai, current vs proposed: every screenshot on a light cyan frame with rounded corners in place of the lavender frame (a Frame switch shows the other option, a white card with a soft shadow), and every screenshot sized by one rule (whole screens and phone screens at one scale, parts of a screen at one close-up scale; a Sizes switch compares it with today), nothing else changed; both views are copies of the live pages in `site/`, and the proposal is `site/proposed.css`; own Page, Frame, Sizes and Width controls; the notes list the ideas tried and set aside |
-| Help docs header in the marketing site's style | [/help-docs-header/](https://gnomorv.github.io/juan-mocks/help-docs-header/) | Header of docs.clarastudio.ai, current vs proposed: a copy of the clarastudio.ai header (hover, buttons, Menu button on small screens), no light/dark button at the top, the docs follow the reader's system with a choice in the footer; own Width control (desktop, tablet, phone) |
-| Help docs: setup steps by device and operating system | [/help-docs-platform-selector/](https://gnomorv.github.io/juan-mocks/help-docs-platform-selector/) | Options, not a screen mock-up: seven ways to show setup steps per device and operating system on a help page, with a comparison table; own tabs, no review bar; sample steps |
-| How ADP works | [/how-adp-works/](https://gnomorv.github.io/juan-mocks/how-adp-works/) | Explainer, not a screen mock-up: the Autonomous Dev Pipeline step by step, the skill behind each step, and where a person decides; concept page |
-| Plan: documenting the ADP skills | [/adp-skills-doc-plan/](https://gnomorv.github.io/juan-mocks/adp-skills-doc-plan/) | Plan, not a screen mock-up: one page per ADP skill in three waves by order of use, the eight sections of every page, decisions and limits; concept page |
-| Help docs updates with ADP: slides | [/help-docs-adp-slides/](https://gnomorv.github.io/juan-mocks/help-docs-adp-slides/) | Slide deck, not a screen mock-up: 11 slides presenting the proposal to make the help docs part of ADP; own slide viewer, no review bar |
-| Help docs and ADP: the whole picture | [/help-docs-adp-overview/](https://gnomorv.github.io/juan-mocks/help-docs-adp-overview/) | Overview, not a screen mock-up: joins the four ADP and User Guide pages in one reading order, with the status of every piece; concept page |
-| Project Intake, ADP and the Help Docs | [/intake-adp-help-docs/](https://gnomorv.github.io/juan-mocks/intake-adp-help-docs/) | Process diagram, not a screen mock-up: how Project Intake feeds the Autonomous Dev Pipeline today, where the help docs can join, and the help-docs step of the older pipeline; concept page |
-| ADP document map | [/adp-document-map/](https://gnomorv.github.io/juan-mocks/adp-document-map/) | Inventory, not a screen mock-up: the 24 documents and 11 skills that define the Autonomous Dev Pipeline, grouped, with what was not counted; concept page |
-| User Guide updates with ADP | [/user-guide-update-process-adp/](https://gnomorv.github.io/juan-mocks/user-guide-update-process-adp/) | Process diagram, not a screen mock-up: the same guide flow carried by the Autonomous Dev Pipeline with no new skill; marks what exists, what is proposed and what is not verified; concept page |
-| User Guide update process | [/user-guide-update-process/](https://gnomorv.github.io/juan-mocks/user-guide-update-process/) | Process diagram, not a screen mock-up: two linked pull requests per change, the skill behind each step, and four proposed pieces; concept page |
-| Help site blog | [/help-site-blog/](https://gnomorv.github.io/juan-mocks/help-site-blog/) | The Docusaurus blog turned on in the Clara Learning help site: list and post pages, authors, tags, feeds; placeholder posts |
-| Help site FAQ | [/help-site-faq/](https://gnomorv.github.io/juan-mocks/help-site-faq/) | FAQ page of the User Guide help site as built on dev: `<details>` collapsibles, search box, centered title; placeholder content |
-| Documents navigation | [/documents-navigation/](https://gnomorv.github.io/juan-mocks/documents-navigation/) | Return to the folder you opened a document from; current vs proposed for workspace and project documents |
-| Documents tree view | [/documents-tree-view/](https://gnomorv.github.io/juan-mocks/documents-tree-view/) | Documents tab as one foldable tree for the library, a workspace and a project. Moved from the retired clara-documents-mockups repo |
-| Global search | [/global-search/](https://gnomorv.github.io/juan-mocks/global-search/) | Concept: search page and ⌘K search bar |
-| Workspace and project detail | [/clara-1262-detail-redesign/](https://gnomorv.github.io/juan-mocks/clara-1262-detail-redesign/) | One layout for both pages; Clara-1262 |
-| Stage requirements stepper | [/clara-1072-stage-requirements/](https://gnomorv.github.io/juan-mocks/clara-1072-stage-requirements/) | Shipped in Clara-1072 |
-| MVP chat with Clara | [/mvp-chat/](https://gnomorv.github.io/juan-mocks/mvp-chat/) | Concept: the first chat MVP |
-| Studio shell | [/studio-shell/](https://gnomorv.github.io/juan-mocks/studio-shell/) | Concept: early app shell with a floating chat |
+## Where things live
 
-Each mock-up lives in its own folder with an `index.html`, and follows the review format in [`PAGE-FORMAT.md`](PAGE-FORMAT.md): Current / Proposed / Side by side, Light / Dark, and numbered notes on what changed and why. The shared styles and script in `assets/` are copied from Luciana Oliveira's mock-ups so both collections look the same. To add one, create a folder, put the page in it as `index.html`, and add a card to the root `index.html` and a row to this table. All data is synthetic.
+| Path | What it is |
+|---|---|
+| `mocks.js` | The one record of every mock-up: title, summary, date, product area, status, ticket and decision history |
+| `index.html` | Home page. Draws its cards from `mocks.js`, grouped by product area, with the Archive at the bottom |
+| `log.html` | Decision log. Every history entry of every mock-up, newest first |
+| `<slug>/` | One folder per active mock-up; the page is its `index.html` |
+| `archive/<slug>/` | Mock-ups that shipped, were set aside or are no longer discussed |
+| `404.html` | Sends an old link of an archived mock-up to its place in `archive/` |
+| `assets/` | Shared styles and script of the review format (see [`PAGE-FORMAT.md`](PAGE-FORMAT.md)) |
+| `home.css` | Styles of the home page and the decision log |
+
+The list of mock-ups is not repeated here: the home page is the list.
+
+## Status
+
+Each mock-up has one status in `mocks.js`.
+
+| Status | Meaning |
+|---|---|
+| Idea | A concept or a process page that nobody has reviewed yet |
+| In review | Shown to someone; a decision is pending |
+| Approved | Accepted, not built yet |
+| Shipped | Built and live |
+| Set aside | Reviewed and not going ahead |
+| Replaced | A newer mock-up took its place (`replacedBy` names it) |
+
+## Add a mock-up
+
+1. Create the folder, named `<area>-<topic>` in kebab case (`documents-navigation/`). No ticket number in the name: the ticket goes in `mocks.js`.
+2. Put the page in it as `index.html`, following [`PAGE-FORMAT.md`](PAGE-FORMAT.md).
+3. Add one entry to `mocks.js` with status `Idea` or `In review` and an empty `history`.
+
+## Record a decision
+
+Add one line to the mock-up's `history` in `mocks.js` and update its `status`:
+
+```js
+{date: '2026-12-16', event: 'Approved', who: 'Juan', note: 'Picked for the FAQ page only.', commit: 'cd7da32'}
+```
+
+- `event` is one of Reviewed, Approved, Shipped, Set aside, Replaced, Archived.
+- `commit` is optional: the short hash of the version that was shown, so that exact version can be reopened later.
+- Write only what was really decided. When nothing was decided, leave `history` empty; the home page then says "No decision recorded".
+
+## Archive a mock-up
+
+A mock-up is archived when its status is Shipped, Set aside or Replaced and nobody is discussing it anymore.
+
+1. Check that no other page links to it: `grep -rn '\.\./<slug>/' --include='*.html' .`
+2. Move it: `git mv <slug> archive/<slug>`
+3. In its pages, change `../assets/` to `../../assets/` and the "All mock-ups" link `../` to `../../`.
+4. In `mocks.js`, set `archived: true` and add an `Archived` line to its `history`.
+
+Old links keep working through `404.html`.
+
+## Git habits
+
+- One commit per mock-up change, and the message starts with the folder name: `documents-navigation: add the project view`.
+- A decision is its own commit that only changes `mocks.js`: `documents-navigation: approved, Clara-1234`.
+- `git log --grep '^documents-navigation'` then shows the whole story of that mock-up.
+- `main` is the public site. Unfinished mock-ups stay on a branch until they are ready to be seen.
+- Dates come from `mocks.js`, not from git: the first seven mock-ups were imported together on 2026-11-10.
