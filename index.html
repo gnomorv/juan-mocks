@@ -5,157 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan's Clara Studio Mocks</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fff;--fg:#1c1c24;--muted:#737373;--line:#e5e5e5;--card:#fafafa;--accent:#1578A3}
-@media (prefers-color-scheme:dark){:root{--bg:#0d0d12;--fg:#f5f5f5;--muted:#a3a3a3;--line:#27272f;--card:#16161e;--accent:#43B6E7}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 16px}
-h1{font-size:26px;margin:0 0 6px}
-p.lead{color:var(--muted);margin:0 0 32px}
-a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:12px}
-a.card:hover{border-color:var(--accent)}
-.card h2{font-size:17px;margin:0 0 4px}
-.card p{margin:0;color:var(--muted);font-size:14px}
-.meta{font-size:12px;color:var(--muted);margin-top:8px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
-.toc a{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-.toc a:hover{border-color:var(--accent)}
-.toc span{color:var(--muted);font-weight:400;margin-left:4px}
-section{padding-top:40px}
-h2.sec{font-size:20px;margin:0 0 4px}
-p.sec-sub{color:var(--muted);font-size:14px;margin:0 0 16px}
-.n{display:inline-block;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:var(--accent);color:var(--bg);font-size:13px;text-align:center;margin-right:10px}
-footer{margin-top:40px;font-size:12px;color:var(--muted)}
-</style>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 <main>
   <h1>Clara Studio mock-ups</h1>
-  <p class="lead">Juan Arce's mock-ups and process pages for Clara Studio, in three sections: working proposals, not decided standards. All data is synthetic.</p>
-  <nav class="toc" aria-label="Sections">
-    <a href="#help-docs-process">Help docs and ADP process <span>8</span></a>
-    <a href="#help-site-ideas">Help site ideas <span>5</span></a>
-    <a href="#screen-mock-ups">Clara Studio screen mock-ups <span>7</span></a>
-  </nav>
-  <section id="help-docs-process">
-  <h2 class="sec">Help docs and ADP process</h2>
-  <p class="sec-sub">How the help docs are kept up to date and how they can join the Autonomous Dev Pipeline. Numbered in reading order.</p>
-  <a class="card" href="help-docs-adp-overview/">
-    <h2><span class="n">1</span>Help docs and ADP: the whole picture</h2>
-    <p>Overview that joins pages 3 to 6 of this section: how the help docs are kept up to date today, how the Autonomous Dev Pipeline works, how to make the help docs part of it, the process end to end with and without ADP, and the status of every piece (in use, ready, proposed, to decide).</p>
-    <div class="meta">November 23, 2026</div>
-  </a>
-  <a class="card" href="help-docs-adp-slides/">
-    <h2><span class="n">2</span>Help docs updates with ADP: slides</h2>
-    <p>Slide deck of 11 slides that presents the proposal: the goal, how the help docs are updated today, how the Autonomous Dev Pipeline works, the five pieces that make the help docs part of it, the rollout phases, the status of each piece and what is still to decide. Use the Previous and Next buttons or the arrow keys.</p>
-    <div class="meta">November 25, 2026</div>
-  </a>
-  <a class="card" href="intake-adp-help-docs/">
-    <h2><span class="n">3</span>Project Intake, ADP and the Help Docs</h2>
-    <p>Process diagram: how Project Intake feeds the Autonomous Dev Pipeline today, and where the help docs can join that flow. Shows the help-docs step of the older pipeline, which ADP can take over.</p>
-    <div class="meta">November 23, 2026</div>
-  </a>
-  <a class="card" href="adp-document-map/">
-    <h2><span class="n">4</span>ADP document map</h2>
-    <p>Inventory: what the Autonomous Dev Pipeline is made of. 24 documents and 11 skills in five groups (skills, reference documents, design, project foundation, supporting notes), what was left out of the count and why, and the limits of the count.</p>
-    <div class="meta">November 20, 2026</div>
-  </a>
-  <a class="card" href="user-guide-update-process-adp/">
-    <h2><span class="n">5</span>User Guide updates with ADP</h2>
-    <p>Process diagram: how the Autonomous Dev Pipeline could keep the User Guide up to date with no new skill. The guide travels in the issue's testable contract, a linked guide issue writes it, and the issue cannot close until the guide is published. Marks what exists, what is proposed and what is not verified. Example feature invented.</p>
-    <div class="meta">November 19, 2026</div>
-  </a>
-  <a class="card" href="user-guide-update-process/">
-    <h2><span class="n">6</span>User Guide update process</h2>
-    <p>Process diagram: how a change in Clara Studio updates the User Guide through two linked pull requests, which existing skill runs each step and when, and four proposed pieces (page to guide map, automatic screenshots, a check after each release, reporting undocumented changes). Example feature invented.</p>
-    <div class="meta">November 19, 2026</div>
-  </a>
-  <a class="card" href="adp-skills-doc-plan/">
-    <h2><span class="n">7</span>Plan: documenting the ADP skills</h2>
-    <p>Plan: one short page for each of the 11 skills of the Autonomous Dev Pipeline, written in three waves in the order the skills are used (plan, build, close, backlog), with the eight sections every page carries and the limits of the work.</p>
-    <div class="meta">November 25, 2026</div>
-  </a>
-  <a class="card" href="how-adp-works/">
-    <h2><span class="n">8</span>How ADP works</h2>
-    <p>Explainer: the Autonomous Dev Pipeline step by step, in order. The three phases and the backlog, the seven steps with the skill behind each, what changes for a whole epic, and every point where a person decides.</p>
-    <div class="meta">November 26, 2026</div>
-  </a>
-  </section>
-  <section id="help-site-ideas">
-  <h2 class="sec">Help site ideas</h2>
-  <p class="sec-sub">Proposals for the help site itself.</p>
-  <a class="card" href="help-docs-faq-rows/">
-    <h2>Help docs FAQ: cyan line and question rows</h2>
-    <p>A change to one page of docs.clarastudio.ai, the FAQ: a cyan line runs down the left of the questions with a ring on each group heading, and each question becomes a row between thin lines with a plus sign, in place of a tinted box. Every other page stays as it is. Current, proposed and side by side, in light and dark, at desktop, tablet and phone widths.</p>
-    <div class="meta">December 16, 2026</div>
-  </a>
-  <a class="card" href="help-docs-page-style/">
-    <h2>Help docs screenshots: frame colour and one sizing rule</h2>
-    <p>Two changes to the screenshots on docs.clarastudio.ai. Every screenshot sits on a light cyan frame with rounded corners, in place of the lavender frame; a switch shows the other option, a white card with a soft shadow. And every screenshot is sized by one rule, so the app looks the same size in all of them: whole screens and phone screens at one scale, parts of a screen at one close-up scale. The rest of the site stays as it is in production. Shown on copies of the live Dashboard guide and the Clara MCP connector page. Current, proposed and side by side, in light and dark, at desktop, tablet and phone widths. The notes list the ideas that were tried and set aside (thread line, motion, ruled rows, paired cards).</p>
-    <div class="meta">December 16, 2026</div>
-  </a>
-  <a class="card" href="help-docs-header/">
-    <h2>Help docs header in the marketing site's style</h2>
-    <p>The header of docs.clarastudio.ai today and a proposal that takes the look of the clarastudio.ai header: the docs menu moves to the right next to the buttons and takes the marketing hover, the marketing site's two buttons lead to clarastudio.ai and to the app, the menu folds behind a Menu button on small screens, and the light/dark button leaves the header: the docs follow the reader's system, with a small choice in the footer. Current, proposed and side by side, at desktop, tablet and phone width.</p>
-    <div class="meta">December 15, 2026</div>
-  </a>
-  <a class="card" href="help-docs-platform-selector/">
-    <h2>Help docs: setup steps by device and operating system</h2>
-    <p>Seven ways a help page can show setup steps that change by device and operating system: tabs as in Docusaurus and Slack, pills as in React Native, a single flow, a page switcher as in GitHub, a menu as in Apple and an accordion, with a side by side comparison. Switch between them with the tabs at the top. Sample steps, not checked.</p>
-    <div class="meta">December 11, 2026</div>
-  </a>
-  <a class="card" href="help-site-faq/">
-    <h2>Help site FAQ</h2>
-    <p>The FAQ page of the User Guide help site as built on dev: collapsible questions grouped by topic, a search box that filters as you type, a centered title and Document Info at the bottom. Before and as built. Placeholder questions and answers.</p>
-    <div class="meta">November 12, 2026</div>
-  </a>
-  <a class="card" href="help-site-blog/">
-    <h2>Help site blog</h2>
-    <p>Turning on the Docusaurus blog in the Clara Learning help site for release notes, announcements and tips: Recent posts sidebar, authors, tags, reading time, "Read more" summaries and feeds. Open a post and come back. Placeholder posts.</p>
-    <div class="meta">November 11, 2026</div>
-  </a>
-  </section>
-  <section id="screen-mock-ups">
-  <h2 class="sec">Clara Studio screen mock-ups</h2>
-  <p class="sec-sub">Proposals for screens of the Clara Studio app, newest first.</p>
-  <a class="card" href="documents-navigation/">
-    <h2>Documents navigation</h2>
-    <p>Getting back to the folder you opened a document from: a "Back to" link, a breadcrumb that names Documents and the folder, and the folder kept in the address so browser Back works. Shown for workspace and project documents, today and proposed.</p>
-    <div class="meta">November 5, 2026</div>
-  </a>
-  <a class="card" href="documents-tree-view/">
-    <h2>Documents tree view</h2>
-    <p>The Documents tab as one foldable tree, the same for the organization library, a workspace and a project. Rows show names only; shelves run 1. Intake to 4. Handover. Compares today's List, Grid and Tree views with the proposal.</p>
-    <div class="meta">October 1, 2026</div>
-  </a>
-  <a class="card" href="global-search/">
-    <h2>Global search</h2>
-    <p>A search page and a ⌘K search bar: workspaces and projects by name, and documents, issues and comments in full text. Concept only.</p>
-    <div class="meta">September 22, 2026</div>
-  </a>
-  <a class="card" href="clara-1262-detail-redesign/">
-    <h2>Workspace and project detail</h2>
-    <p>Both detail pages on one layout: shared fields, the same issue rollup and list, and stage readiness leading the project page. Each page compares today and proposed.</p>
-    <div class="meta">September 4, 2026 · Clara-1262</div>
-  </a>
-  <a class="card" href="clara-1072-stage-requirements/">
-    <h2>Stage requirements stepper</h2>
-    <p>Every sales stage as a stepper with the current one open; "+ Link" and "Ready to advance" on the current stage only. Shipped (Clara-1072).</p>
-    <div class="meta">July 2, 2026 · Clara-1072</div>
-  </a>
-  <a class="card" href="mvp-chat/">
-    <h2>MVP chat with Clara</h2>
-    <p>The first MVP as a chat: pick the scope, see the tools Clara calls as cards, and open the specification she writes in a side panel. Early concept.</p>
-    <div class="meta">February 26, 2026</div>
-  </a>
-  <a class="card" href="studio-shell/">
-    <h2>Studio shell</h2>
-    <p>An early app shell: a client tree with project states, four views in one header, and Clara as a floating chat bubble. Early concept.</p>
-    <div class="meta">February 26, 2026</div>
-  </a>
-  </section>
+  <p class="lead">Juan Arce's mock-ups and process pages for Clara Studio, grouped by product area: working proposals, not decided standards. All data is synthetic. What was decided on each one is in the <a href="log.html">decision log</a>.</p>
+  <nav class="toc" id="toc" aria-label="Sections"></nav>
+  <div id="list"></div>
+  <noscript><p>This list needs JavaScript. Every mock-up is also listed in <a href="mocks.js">mocks.js</a>.</p></noscript>
   <footer>Juan Arce</footer>
 </main>
+<script src="mocks.js"></script>
+<script>
+(function () {
+  var U = window.MOCK_UTIL, areas = window.MOCK_AREAS, mocks = window.MOCKS;
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function inArea(area, archived) {
+    var rows = mocks.filter(function (m) { return m.area === area.id && !!m.archived === archived; });
+    return rows.sort(function (a, b) {
+      if (area.numbered) return (a.order || 0) - (b.order || 0);
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+    });
+  }
+  function card(m, numbered) {
+    var c = el('div', 'card');
+    var h = el('h2');
+    if (numbered && m.order) h.appendChild(el('span', 'n', m.order));
+    var a = el('a', null, m.title);
+    a.href = U.path(m);
+    h.appendChild(a);
+    c.appendChild(h);
+    c.appendChild(el('p', null, m.summary));
+    c.appendChild(el('div', 'meta', U.longDate(m.date)));
+    var s = el('div', 'status');
+    s.appendChild(el('b', null, m.status));
+    if (m.ticket) {
+      s.appendChild(document.createTextNode(' · '));
+      var t = el('a', null, m.ticket);
+      t.href = U.ticketUrl(m.ticket);
+      s.appendChild(t);
+    }
+    var last = m.history[m.history.length - 1];
+    s.appendChild(el('span', null, ' · ' + (last ? U.longDate(last.date) + ': ' + last.note : 'No decision recorded')));
+    c.appendChild(s);
+    return c;
+  }
+  var toc = document.getElementById('toc'), list = document.getElementById('list');
+  areas.forEach(function (area) {
+    var rows = inArea(area, false);
+    if (!rows.length) return;
+    var link = el('a', null, area.title + ' ');
+    link.href = '#' + area.id;
+    link.appendChild(el('span', null, rows.length));
+    toc.appendChild(link);
+    (area.aliases || []).forEach(function (id) { var s = el('span'); s.id = id; list.appendChild(s); });
+    var sec = el('section');
+    sec.id = area.id;
+    sec.appendChild(el('h2', 'sec', area.title));
+    sec.appendChild(el('p', 'sec-sub', area.sub));
+    rows.forEach(function (m) { sec.appendChild(card(m, area.numbered)); });
+    list.appendChild(sec);
+  });
+  var old = mocks.filter(function (m) { return m.archived; });
+  if (old.length) {
+    var link = el('a', null, 'Archive ');
+    link.href = '#archive';
+    link.appendChild(el('span', null, old.length));
+    toc.appendChild(link);
+    var d = el('details', 'archive');
+    d.id = 'archive';
+    var sum = el('summary', null, 'Archive');
+    sum.appendChild(el('span', null, old.length + ' mock-ups that shipped, were set aside or are no longer discussed'));
+    d.appendChild(sum);
+    areas.forEach(function (area) {
+      var rows = inArea(area, true);
+      if (!rows.length) return;
+      d.appendChild(el('h3', null, area.title));
+      rows.forEach(function (m) { d.appendChild(card(m, false)); });
+    });
+    list.appendChild(d);
+    link.addEventListener('click', function () { d.open = true; });
+    if (location.hash === '#archive') d.open = true;
+  }
+  if (location.hash) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
+})();
+</script>
 </body>
 </html>

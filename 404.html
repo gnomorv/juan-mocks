@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Juan's Clara Studio Mocks</title>
+<style>
+body{margin:0;font:15px/1.55 system-ui,sans-serif;background:#fff;color:#1c1c24}
+main{max-width:760px;margin:0 auto;padding:48px 16px}
+a{color:#1578A3}
+@media (prefers-color-scheme:dark){body{background:#0d0d12;color:#f5f5f5}a{color:#43B6E7}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p id="msg">Looking for this mock-up…</p>
+  <p><a id="home" href="/">← All mock-ups</a></p>
+</main>
+<script>
+/* GitHub Pages serves this file for every missing address. A mock-up that moved
+   to archive/ keeps its old link: the address is rebuilt from mocks.js. */
+(function () {
+  var parts = location.pathname.split('/');
+  var root = /\.github\.io$/.test(location.hostname) ? '/' + parts[1] + '/' : '/';
+  var test = new URLSearchParams(location.search).get('from');
+  var rest = test != null ? test.replace(/^\//, '') : location.pathname.slice(root.length);
+  document.getElementById('home').href = root;
+  var s = document.createElement('script');
+  s.src = root + 'mocks.js';
+  s.onload = function () {
+    var slug = rest.split('/')[0];
+    var hit = (window.MOCKS || []).filter(function (m) { return m.archived && m.slug === slug; })[0];
+    if (hit) {
+      location.replace(root + 'archive/' + rest + (test != null ? '' : location.search) + location.hash);
+    } else {
+      document.getElementById('msg').textContent = 'There is no mock-up at this address.';
+    }
+  };
+  s.onerror = function () { document.getElementById('msg').textContent = 'There is no mock-up at this address.'; };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

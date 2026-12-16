@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision log · Juan's Clara Studio Mocks</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← All mock-ups</a></p>
+  <h1>Decision log</h1>
+  <p class="lead">What was decided on each mock-up, newest first: reviewed, approved, shipped, set aside, replaced or archived.</p>
+  <ul class="log" id="log"></ul>
+  <section id="open">
+    <h2 class="sec">No decision recorded yet</h2>
+    <p class="sec-sub">Mock-ups with nothing in their history.</p>
+    <ul class="log" id="none"></ul>
+  </section>
+  <noscript><p>This list needs JavaScript. The decisions are also in <a href="mocks.js">mocks.js</a>.</p></noscript>
+  <footer>Juan Arce</footer>
+</main>
+<script src="mocks.js"></script>
+<script>
+(function () {
+  var U = window.MOCK_UTIL, mocks = window.MOCKS;
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function mockLink(m) { var a = el('a', null, m.title); a.href = U.path(m); return a; }
+  var rows = [];
+  mocks.forEach(function (m) {
+    m.history.forEach(function (h, i) { rows.push({m: m, h: h, i: i}); });
+  });
+  rows.sort(function (a, b) {
+    if (a.h.date !== b.h.date) return a.h.date < b.h.date ? 1 : -1;
+    if (a.m === b.m) return b.i - a.i;
+    return a.m.title < b.m.title ? -1 : 1;
+  });
+  var log = document.getElementById('log');
+  rows.forEach(function (r) {
+    var li = el('li');
+    li.appendChild(el('div', 'when', U.longDate(r.h.date)));
+    var what = el('div', 'what');
+    what.appendChild(document.createTextNode(r.h.event + (r.h.who ? ' by ' + r.h.who : '') + ': '));
+    what.appendChild(mockLink(r.m));
+    li.appendChild(what);
+    if (r.h.note) li.appendChild(el('p', 'note', r.h.note));
+    if (r.m.ticket || r.h.commit) {
+      var links = el('div', 'links');
+      if (r.m.ticket) { var t = el('a', null, r.m.ticket); t.href = U.ticketUrl(r.m.ticket); links.appendChild(t); }
+      if (r.m.ticket && r.h.commit) links.appendChild(document.createTextNode(' · '));
+      if (r.h.commit) { var v = el('a', null, 'Version shown (' + r.h.commit + ')'); v.href = U.versionUrl(r.h.commit); links.appendChild(v); }
+      li.appendChild(links);
+    }
+    log.appendChild(li);
+  });
+  var none = document.getElementById('none');
+  var open = mocks.filter(function (m) { return !m.history.length; });
+  open.forEach(function (m) {
+    var li = el('li');
+    var what = el('div', 'what');
+    what.appendChild(mockLink(m));
+    li.appendChild(what);
+    li.appendChild(el('p', 'note', m.status + ' · ' + U.longDate(m.date)));
+    none.appendChild(li);
+  });
+  if (!open.length) document.getElementById('open').hidden = true;
+})();
+</script>
+</body>
+</html>
